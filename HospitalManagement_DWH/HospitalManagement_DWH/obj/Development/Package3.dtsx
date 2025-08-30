@@ -1,0 +1,1173 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/2/2025 1:10:15 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="تسنيم"
+  DTS:CreatorName="تسنيم\تسنيم"
+  DTS:DTSID="{892647F7-019A-41C8-895E-FA9559D704AF}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package3"
+  DTS:PackageType="5"
+  DTS:VersionBuild="23"
+  DTS:VersionGUID="{3FCF6701-DCCA-4A21-879A-F14E28A9050F}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[تسنيم\MYSQLSERVER.HMS_DWH]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{EB8883A7-DBD0-4C19-B79D-4F1BD5612822}"
+      DTS:ObjectName="تسنيم\MYSQLSERVER.HMS_DWH">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=تسنيم\MYSQLSERVER;Initial Catalog=HMS_DWH;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package3-{EB8883A7-DBD0-4C19-B79D-4F1BD5612822}تسنيم\MYSQLSERVER.HMS_DWH;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[تسنيم\MYSQLSERVER.HospitalManagementSystem]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{758E8983-D0BC-4B2C-84C6-C866AD3D8AD9}"
+      DTS:ObjectName="تسنيم\MYSQLSERVER.HospitalManagementSystem">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=تسنيم\MYSQLSERVER;Initial Catalog=HospitalManagementSystem;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package3-{758E8983-D0BC-4B2C-84C6-C866AD3D8AD9}تسنيم\MYSQLSERVER.HospitalManagementSystem;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[تسنيم\MYSQLSERVER.HospitalManagementSystem 1]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{032D556F-878D-45A7-8676-A5AC623A8945}"
+      DTS:ObjectName="تسنيم\MYSQLSERVER.HospitalManagementSystem 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=تسنيم\MYSQLSERVER;Initial Catalog=HospitalManagementSystem;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package3-{032D556F-878D-45A7-8676-A5AC623A8945}تسنيم\MYSQLSERVER.HospitalManagementSystem 1;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4CC86EC4-5E61-4ABA-A6D5-012F38141318}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="last_extract_date">
+      <DTS:VariableValue
+        DTS:DataType="7">1/1/1950 2:37:00 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5E522812-027B-4923-B802-E016C13927F4}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;select * from Medicine where created_at &gt; '&quot; + (DT_WSTR,50)@[User::last_extract_date] + &quot;';&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="sql_select_statement">
+      <DTS:VariableValue
+        DTS:DataType="8">select * from Medicine where created_at &gt; '1/1/1950 2:37:00 AM';</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Get last Extract Date"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{b1f80083-d392-4c74-9d84-0e61dfb1198a}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get last Extract Date"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EB8883A7-DBD0-4C19-B79D-4F1BD5612822}"
+          SQLTask:BypassPrepare="False"
+          SQLTask:SqlStatementSource="select last_extract_date from STG.Conf_Table where table_name='Medicine'"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::last_extract_date" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load STG_Doctors"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{ff66d4cc-e324-4d21-9340-abf6b0534edd}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load STG_Doctors"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load STG_Doctors\Derived Column"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Derived Column"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load STG_Doctors\Derived Column.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load STG_Doctors\Derived Column.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load STG_Doctors\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Derived Column.Outputs[Derived Column Output].Columns[o_create_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load STG_Doctors\Derived Column.Outputs[Derived Column Output].Columns[o_create_timestamp]"
+                      name="o_create_timestamp"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load STG_Doctors\Derived Column.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load STG_Doctors\Derived Column.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load STG_Doctors\Lookup"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Medicine]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Medicine]) [refTable]
+where [refTable].[medicine_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="medicine_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="name" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="brand" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="type" dataType="DT_WSTR" length="20" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="dosage" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="stock_quantity" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="expiry_date" dataType="DT_WSTR" length="10" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="created_at" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[medicine_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load STG_Doctors\Lookup.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[تسنيم\MYSQLSERVER.HospitalManagementSystem]"
+                  connectionManagerRefId="Package.ConnectionManagers[تسنيم\MYSQLSERVER.HospitalManagementSystem]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load STG_Doctors\Lookup.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\Lookup.Inputs[Lookup Input].Columns[medicine_id]"
+                      cachedDataType="i4"
+                      cachedName="medicine_id"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[medicine_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">medicine_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load STG_Doctors\Lookup.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load STG_Doctors\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Lookup.Outputs[Lookup Match Output].Columns[medicine_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load STG_Doctors\Lookup.Outputs[Lookup Match Output].Columns[medicine_id]"
+                      name="medicine_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">medicine_id</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Lookup.Outputs[Lookup Match Output].Columns[name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copy Column"
+                      length="100"
+                      lineageId="Package\Load STG_Doctors\Lookup.Outputs[Lookup Match Output].Columns[name]"
+                      name="name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">name</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Lookup.Outputs[Lookup Match Output].Columns[stock_quantity]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load STG_Doctors\Lookup.Outputs[Lookup Match Output].Columns[stock_quantity]"
+                      name="stock_quantity"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">stock_quantity</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load STG_Doctors\Lookup.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load STG_Doctors\Lookup.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load STG_Doctors\Lookup.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load STG_Doctors\Lookup.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\Lookup.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\Lookup.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load STG_Doctors\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[STG].[Medicine]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load STG_Doctors\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[تسنيم\MYSQLSERVER.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[تسنيم\MYSQLSERVER.HMS_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[created_at]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="created_at"
+                      externalMetadataColumnId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[created_at]"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[created_at]" />
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[o_create_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="o_create_timestamp"
+                      externalMetadataColumnId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      lineageId="Package\Load STG_Doctors\Derived Column.Outputs[Derived Column Output].Columns[o_create_timestamp]" />
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[medicine_id]"
+                      cachedDataType="i4"
+                      cachedName="medicine_id"
+                      externalMetadataColumnId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[medicine_id]"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[medicine_id]" />
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[name]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="name"
+                      externalMetadataColumnId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[name]" />
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[brand]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="brand"
+                      externalMetadataColumnId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[brand]"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[brand]" />
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[type]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="type"
+                      externalMetadataColumnId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[type]"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[type]" />
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[dosage]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="dosage"
+                      externalMetadataColumnId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[dosage]"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[dosage]" />
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[stock_quantity]"
+                      cachedDataType="i4"
+                      cachedName="stock_quantity"
+                      externalMetadataColumnId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[stock_quantity]"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[stock_quantity]" />
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[expiry_date]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="expiry_date"
+                      externalMetadataColumnId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[expiry_date]"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[expiry_date]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp"
+                      name="created_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      name="create_timestamp" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[medicine_id]"
+                      dataType="i4"
+                      name="medicine_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                      dataType="wstr"
+                      length="100"
+                      name="name" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[brand]"
+                      dataType="wstr"
+                      length="50"
+                      name="brand" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[type]"
+                      dataType="wstr"
+                      length="20"
+                      name="type" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[dosage]"
+                      dataType="wstr"
+                      length="50"
+                      name="dosage" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[stock_quantity]"
+                      dataType="i4"
+                      name="stock_quantity" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[expiry_date]"
+                      dataType="wstr"
+                      length="10"
+                      name="expiry_date" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load STG_Doctors\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load STG_Doctors\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Medicine]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT *
+FROM Medicine
+WHERE created_at &gt; (SELECT last_extract_date FROM HMS_DWH.STG.Conf_Table WHERE table_name = 'Medicine')</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable">User::sql_select_statement</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load STG_Doctors\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[تسنيم\MYSQLSERVER.HospitalManagementSystem]"
+                  connectionManagerRefId="Package.ConnectionManagers[تسنيم\MYSQLSERVER.HospitalManagementSystem]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[created_at]"
+                      name="created_at"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[medicine_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[medicine_id]"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[medicine_id]"
+                      name="medicine_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                      length="100"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[name]"
+                      name="name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[brand]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[brand]"
+                      length="50"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[brand]"
+                      name="brand"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[type]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[type]"
+                      length="20"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[type]"
+                      name="type"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[dosage]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[dosage]"
+                      length="50"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[dosage]"
+                      name="dosage"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[stock_quantity]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[stock_quantity]"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[stock_quantity]"
+                      name="stock_quantity"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[expiry_date]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[expiry_date]"
+                      length="10"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].Columns[expiry_date]"
+                      name="expiry_date"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp"
+                      name="created_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[medicine_id]"
+                      dataType="i4"
+                      name="medicine_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[name]"
+                      dataType="wstr"
+                      length="100"
+                      name="name" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[brand]"
+                      dataType="wstr"
+                      length="50"
+                      name="brand" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[type]"
+                      dataType="wstr"
+                      length="20"
+                      name="type" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[dosage]"
+                      dataType="wstr"
+                      length="50"
+                      name="dosage" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[stock_quantity]"
+                      dataType="i4"
+                      name="stock_quantity" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[expiry_date]"
+                      dataType="wstr"
+                      length="10"
+                      name="expiry_date" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[medicine_id]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[medicine_id]"
+                      name="medicine_id" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[name]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[name]"
+                      name="name" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[brand]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[brand]"
+                      name="brand" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[type]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[type]"
+                      name="type" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[dosage]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[dosage]"
+                      name="dosage" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[stock_quantity]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[stock_quantity]"
+                      name="stock_quantity" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[expiry_date]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[expiry_date]"
+                      name="expiry_date" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      name="created_at" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load STG_Doctors.Paths[Derived Column Output]"
+              endId="Package\Load STG_Doctors\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load STG_Doctors\Derived Column.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load STG_Doctors.Paths[Lookup Match Output]"
+              endId="Package\Load STG_Doctors\Derived Column.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\Load STG_Doctors\Lookup.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load STG_Doctors.Paths[OLE DB Source Output]"
+              endId="Package\Load STG_Doctors\Lookup.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load STG_Doctors\OLE DB Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\truncate STG table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{849f4757-fb7c-49fb-917f-ea7c1a113466}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="truncate STG table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EB8883A7-DBD0-4C19-B79D-4F1BD5612822}"
+          SQLTask:BypassPrepare="False"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE STG.Medicine" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update Conf Table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{8a75961b-6278-4cec-9148-c62ad962d129}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update Conf Table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{EB8883A7-DBD0-4C19-B79D-4F1BD5612822}"
+          SQLTask:SqlStatementSource="UPDATE STG.Conf_Table&#xA;SET          last_extract_date = ISNULL&#xA;                      ((SELECT MAX(created_at) AS Expr1&#xA;                        FROM      STG.Medicine), last_extract_date)&#xA;WHERE  (table_name = 'Medicine')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{c7990dd7-8957-41d7-8b86-0aed4304e52b}"
+      DTS:From="Package\truncate STG table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Get last Extract Date" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{04918b52-e279-4d17-bfbd-e3f7aac829f6}"
+      DTS:From="Package\Get last Extract Date"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Load STG_Doctors" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{36ac0bf4-524c-4d45-9366-0645eaf36279}"
+      DTS:From="Package\Load STG_Doctors"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Update Conf Table" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="174.4,41.6"
+          Id="Package\Get last Extract Date"
+          TopLeft="390.833311979142,178.533332091835" />
+        <NodeLayout
+          Size="167.2,41.6"
+          Id="Package\Load STG_Doctors"
+          TopLeft="388.333312115736,253.933331567512" />
+        <NodeLayout
+          Size="165.6,41.6"
+          Id="Package\truncate STG table"
+          TopLeft="394.166645130351,99.666665973597" />
+        <NodeLayout
+          Size="165.6,41.6"
+          Id="Package\Update Conf Table"
+          TopLeft="393.333311842548,339.73333097087" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="477.499978554746,141.266665973597">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.2666661182378"
+              Start="0,0"
+              End="0,29.7666661182378">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.7666661182378" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="474.983312047439,220.133332091835">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.7999994756777"
+              Start="0,0"
+              End="0,26.2999994756777">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.2999994756777" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="474.033311979142,295.533331567512">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44.1999994033575"
+              Start="0,0"
+              End="0,36.6999994033575">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.6999994033575" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load STG_Doctors">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="152,41.6"
+          Id="Package\Load STG_Doctors\OLE DB Source"
+          TopLeft="421.99999371171,31.9999995231629" />
+        <NodeLayout
+          Size="171.2,41.6"
+          Id="Package\Load STG_Doctors\OLE DB Destination"
+          TopLeft="274.999995902181,318.166665482024" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Load STG_Doctors\Derived Column"
+          TopLeft="299.333328872919,247.999996304512" />
+        <EdgeLayout
+          Id="Package\Load STG_Doctors.Paths[Derived Column Output]"
+          TopLeft="375.733328872919,289.599996304512">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-15.1333329707383,28.5666691775123"
+              Start="0,0"
+              End="-15.1333329707383,21.0666691775123">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.2833345887562" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.2833345887562"
+                    Point2="0,14.2833345887562"
+                    Point3="-4,14.2833345887562" />
+                  <mssgle:LineSegment
+                    End="-11.1333329707383,14.2833345887562" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-11.1333329707383,14.2833345887562"
+                    Point2="-15.1333329707383,14.2833345887562"
+                    Point3="-15.1333329707383,18.2833345887562" />
+                  <mssgle:LineSegment
+                    End="-15.1333329707383,21.0666691775123" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="112.8,41.6"
+          Id="Package\Load STG_Doctors\Lookup"
+          TopLeft="326.666648818388,113.533332543837" />
+        <EdgeLayout
+          Id="Package\Load STG_Doctors.Paths[OLE DB Source Output]"
+          TopLeft="497.99999371171,73.5999995231629">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-114.933344893322,39.9333330206738"
+              Start="0,0"
+              End="-114.933344893322,32.4333330206738">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.9666665103369" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.9666665103369"
+                    Point2="0,19.9666665103369"
+                    Point3="-4,19.9666665103369" />
+                  <mssgle:LineSegment
+                    End="-110.933344893322,19.9666665103369" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-110.933344893322,19.9666665103369"
+                    Point2="-114.933344893322,19.9666665103369"
+                    Point3="-114.933344893322,23.9666665103369" />
+                  <mssgle:LineSegment
+                    End="-114.933344893322,32.4333330206738" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load STG_Doctors.Paths[Lookup Match Output]"
+          TopLeft="379.399988845653,155.133332543837">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,92.8666637606752"
+              Start="0,0"
+              End="0,85.3666637606752">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,85.3666637606752" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,36.8786443803376,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load STG_Doctors\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load STG_Doctors\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load STG_Doctors\Lookup">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Medicine]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

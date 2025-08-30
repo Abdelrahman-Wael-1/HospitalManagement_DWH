@@ -1,0 +1,2939 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/25/2025 11:23:44 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-J1R9MFC"
+  DTS:CreatorName="DESKTOP-J1R9MFC\20101"
+  DTS:DTSID="{03E0A66E-93B1-4AAA-92E7-C9A48BEB378E}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package"
+  DTS:PackageType="5"
+  DTS:VersionBuild="205"
+  DTS:VersionGUID="{8397937C-44B9-4606-8CFA-339D18359F4E}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-ACJHJ2V\SQLEXPRESS.HMS_DWH]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{04D9AD63-5D8A-408C-B24E-9E5344EC0C3A}"
+      DTS:ObjectName="DESKTOP-ACJHJ2V\SQLEXPRESS.HMS_DWH">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-BBK76R8;Initial Catalog=HMS_DWH;Provider=SQLOLEDB.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{04D9AD63-5D8A-408C-B24E-9E5344EC0C3A}DESKTOP-ACJHJ2V\SQLEXPRESS.HMS_DWH;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{87D8A10E-6FB5-4C23-A3BF-9BC10C961A14}"
+      DTS:ObjectName="DESKTOP-BBK76R8.HMS_DWH">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-BBK76R8;Initial Catalog=HMS_DWH;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package-{87D8A10E-6FB5-4C23-A3BF-9BC10C961A14}DESKTOP-BBK76R8.HMS_DWH;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{365DE281-DAD0-419B-B0D7-6A3B4B50386B}"
+      DTS:ObjectName="DESKTOP-BBK76R8.HospitalManagementSystem">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-BBK76R8;Initial Catalog=HospitalManagementSystem;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package-{365DE281-DAD0-419B-B0D7-6A3B4B50386B}DESKTOP-BBK76R8.HospitalManagementSystem;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-J1R9MFC.HMS_DWH]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{8AA6A2AC-165F-4AA6-B0F1-91D8E9366FFD}"
+      DTS:ObjectName="DESKTOP-J1R9MFC.HMS_DWH">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-J1R9MFC;Initial Catalog=HMS_DWH;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package-{8AA6A2AC-165F-4AA6-B0F1-91D8E9366FFD}DESKTOP-J1R9MFC.HMS_DWH;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-J1R9MFC.HospitalManagementSystem]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A72A7FA6-AEA5-4185-8EFD-EB88CC4099A6}"
+      DTS:ObjectName="DESKTOP-J1R9MFC.HospitalManagementSystem">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-J1R9MFC;Initial Catalog=HospitalManagementSystem;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package-{A72A7FA6-AEA5-4185-8EFD-EB88CC4099A6}DESKTOP-J1R9MFC.HospitalManagementSystem;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-J1R9MFC.HospitalManagementSystem 1]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{F4B07890-1326-40FA-8EAC-4AF014E397A7}"
+      DTS:ObjectName="DESKTOP-J1R9MFC.HospitalManagementSystem 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-J1R9MFC;Initial Catalog=HospitalManagementSystem;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package-{F4B07890-1326-40FA-8EAC-4AF014E397A7}DESKTOP-J1R9MFC.HospitalManagementSystem 1;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[تسنيم\MYSQLSERVER.HMS_DWH]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{1F5F4DC2-681E-4FD4-A158-049E92D9B1C0}"
+      DTS:ObjectName="تسنيم\MYSQLSERVER.HMS_DWH">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=تسنيم\MYSQLSERVER;Initial Catalog=HMS_DWH;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package-{1F5F4DC2-681E-4FD4-A158-049E92D9B1C0}تسنيم\MYSQLSERVER.HMS_DWH;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[تسنيم\MYSQLSERVER.HospitalManagementSystem]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{91661786-494D-4811-82B6-515587A8B97F}"
+      DTS:ObjectName="تسنيم\MYSQLSERVER.HospitalManagementSystem">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=تسنيم\MYSQLSERVER;Initial Catalog=HospitalManagementSystem;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package-{91661786-494D-4811-82B6-515587A8B97F}تسنيم\MYSQLSERVER.HospitalManagementSystem;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{172CC41B-0DA2-4254-93FC-C4EDED08CC30}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="last_extract_date">
+      <DTS:VariableValue
+        DTS:DataType="7">1/1/1950 2:37:00 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A58816D4-4D5A-4F6A-9812-094D0A97DD73}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;select * from Doctors where created_at &gt; '&quot; + (DT_WSTR,50)@[User::last_extract_date] + &quot;';&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="sql_select_statement">
+      <DTS:VariableValue
+        DTS:DataType="8">select * from Doctors where created_at &gt; '1/1/1950 2:37:00 AM';</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BBB72021-21E5-4AD5-956E-6E2BD340E886}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Variable">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Get last Extract Date"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{1B6DF688-E20C-406E-85A3-3C26CE31B1B8}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get last Extract Date"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{87D8A10E-6FB5-4C23-A3BF-9BC10C961A14}"
+          SQLTask:BypassPrepare="False"
+          SQLTask:SqlStatementSource="select last_extract_date from STG.Conf_Table where table_name='Doctors'"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::last_extract_date" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load Dim Doctors"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{904F14A9-81F9-4B75-B351-A1B771525C23}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Dim Doctors"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Calculating Create Time Stamp and End Time Stamp"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Outputs[Derived Column Output].Columns[update_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Outputs[Derived Column Output].Columns[update_timestamp]"
+                      name="update_timestamp"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Outputs[Derived Column Output].Columns[end_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Outputs[Derived Column Output].Columns[end_timestamp]"
+                      name="end_timestamp"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBTIMESTAMP)"9999-12-31 23:59:59"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBTIMESTAMP)"9999-12-31 23:59:59"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Outputs[Derived Column Output].Columns[is_last]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Outputs[Derived Column Output].Columns[is_last]"
+                      name="is_last"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">1</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">1</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Doctors\Check for Existing Records"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Check for Existing Records"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [DWH].[D_Doctors]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [DWH].[D_Doctors]) [refTable]
+where [refTable].[doctor_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="doctor_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="first_name" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="last_name" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="specialty" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="contact_number" dataType="DT_WSTR" length="15" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="email" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="available_schedule" dataType="DT_NTEXT" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="create_timestamp" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="update_timestamp" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="is_last" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[doctor_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dim Doctors\Check for Existing Records.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Dim Doctors\Check for Existing Records.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Check for Existing Records.Inputs[Lookup Input].Columns[doctor_id]"
+                      cachedDataType="i4"
+                      cachedName="doctor_id"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[doctor_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">doctor_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load Dim Doctors\Check for Existing Records.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_specialty]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copy Column"
+                      length="100"
+                      lineageId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_specialty]"
+                      name="dim_specialty"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">specialty</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_email]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copy Column"
+                      length="100"
+                      lineageId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_email]"
+                      name="dim_email"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">email</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_doctor_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_doctor_id]"
+                      name="dim_doctor_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">doctor_id</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load Dim Doctors\Check for Existing Records.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load Dim Doctors\Check for Existing Records.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Doctors\Check for Record Change"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Check for Record Change"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Dim Doctors\Check for Record Change.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Check for Record Change.Inputs[Conditional Split Input].Columns[specialty]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="specialty"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[specialty]" />
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Check for Record Change.Inputs[Conditional Split Input].Columns[email]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="email"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[email]" />
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Check for Record Change.Inputs[Conditional Split Input].Columns[dim_specialty]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="dim_specialty"
+                      lineageId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_specialty]" />
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Check for Record Change.Inputs[Conditional Split Input].Columns[dim_email]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="dim_email"
+                      lineageId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_email]" />
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Check for Record Change.Inputs[Conditional Split Input].Columns[dim_doctor_id]"
+                      cachedDataType="i4"
+                      cachedName="dim_doctor_id"
+                      lineageId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_doctor_id]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Doctors\Check for Record Change.Outputs[Changed]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Changed"
+                  synchronousInputId="Package\Load Dim Doctors\Check for Record Change.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">![ISNULL](#{Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_doctor_id]}) &amp;&amp; #{Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[specialty]} != #{Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_specialty]} || #{Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_email]} != #{Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[email]}</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">!ISNULL(dim_doctor_id) &amp;&amp; specialty != dim_specialty || dim_email != email</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Doctors\Check for Record Change.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\Load Dim Doctors\Check for Record Change.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Doctors\Check for Record Change.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Load Dim Doctors\Check for Record Change.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Check for Record Change.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Doctors\Check for Record Change.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Check for Record Change.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Doctors\Check for Record Change.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Doctors\Load From STG_Doctors"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Load From STG_Doctors"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[STG].[Doctors]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dim Doctors\Load From STG_Doctors.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[created_at]"
+                      name="created_at"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[create_timestamp]"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[create_timestamp]"
+                      name="create_timestamp"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[doctor_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[doctor_id]"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[doctor_id]"
+                      name="doctor_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[first_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[first_name]"
+                      length="50"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[first_name]"
+                      name="first_name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[last_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[last_name]"
+                      length="50"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[last_name]"
+                      name="last_name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[specialty]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[specialty]"
+                      length="100"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[specialty]"
+                      name="specialty"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[contact_number]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[contact_number]"
+                      length="15"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[contact_number]"
+                      name="contact_number"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[email]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[email]"
+                      length="100"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[email]"
+                      name="email"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[available_schedule]"
+                      dataType="nText"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[available_schedule]"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[available_schedule]"
+                      name="available_schedule"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp"
+                      name="created_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      name="create_timestamp" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[doctor_id]"
+                      dataType="i4"
+                      name="doctor_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[first_name]"
+                      dataType="wstr"
+                      length="50"
+                      name="first_name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[last_name]"
+                      dataType="wstr"
+                      length="50"
+                      name="last_name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[specialty]"
+                      dataType="wstr"
+                      length="100"
+                      name="specialty" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[contact_number]"
+                      dataType="wstr"
+                      length="15"
+                      name="contact_number" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[email]"
+                      dataType="wstr"
+                      length="100"
+                      name="email" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].ExternalColumns[available_schedule]"
+                      dataType="nText"
+                      name="available_schedule" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[doctor_id]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[doctor_id]"
+                      name="doctor_id" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[first_name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[first_name]"
+                      name="first_name" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[last_name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[last_name]"
+                      name="last_name" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[specialty]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[specialty]"
+                      name="specialty" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[contact_number]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[contact_number]"
+                      name="contact_number" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[email]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[email]"
+                      name="email" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[available_schedule]"
+                      dataType="nText"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[available_schedule]"
+                      name="available_schedule" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      name="created_at" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[create_timestamp]"
+                      name="create_timestamp" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Doctors\Load to Dim Doctors"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Load to Dim Doctors"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[DWH].[D_Doctors]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dim Doctors\Load to Dim Doctors.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].Columns[first_name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="first_name"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[first_name]"
+                      lineageId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[first_name]" />
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].Columns[last_name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="last_name"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[last_name]"
+                      lineageId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[last_name]" />
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].Columns[specialty]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="specialty"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[specialty]"
+                      lineageId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[specialty]" />
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].Columns[contact_number]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="contact_number"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[contact_number]"
+                      lineageId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[contact_number]" />
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].Columns[email]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="email"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[email]"
+                      lineageId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[email]" />
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].Columns[available_schedule]"
+                      cachedDataType="nText"
+                      cachedName="available_schedule"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[available_schedule]"
+                      lineageId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[available_schedule]" />
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].Columns[end_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="end_timestamp"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[update_timestamp]"
+                      lineageId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Outputs[Derived Column Output].Columns[end_timestamp]" />
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].Columns[update_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="update_timestamp"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      lineageId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Outputs[Derived Column Output].Columns[update_timestamp]" />
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].Columns[is_last]"
+                      cachedDataType="i4"
+                      cachedName="is_last"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[is_last]"
+                      lineageId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Outputs[Derived Column Output].Columns[is_last]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[doctor_id]"
+                      dataType="i4"
+                      name="doctor_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[first_name]"
+                      dataType="wstr"
+                      length="50"
+                      name="first_name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[last_name]"
+                      dataType="wstr"
+                      length="50"
+                      name="last_name" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[specialty]"
+                      dataType="wstr"
+                      length="100"
+                      name="specialty" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[contact_number]"
+                      dataType="wstr"
+                      length="15"
+                      name="contact_number" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[email]"
+                      dataType="wstr"
+                      length="100"
+                      name="email" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[available_schedule]"
+                      dataType="nText"
+                      name="available_schedule" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      name="create_timestamp" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[update_timestamp]"
+                      dataType="dbTimeStamp"
+                      name="update_timestamp" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input].ExternalColumns[is_last]"
+                      dataType="bool"
+                      name="is_last" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Doctors\Load to Dim Doctors.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Doctors\Load to Dim Doctors.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Load to Dim Doctors.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Doctors\Load to Dim Doctors.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Doctors\Union All"
+              componentClassID="Microsoft.UnionAll"
+              contactInfo="Union All;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combines rows from multiple data flows without sorting. For example, add rows back to a data flow after correction of errors. If sorting is important, we recommend using the Merge transformation."
+              name="Union All"
+              version="1">
+              <inputs>
+                <input
+                  refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 2]"
+                  hasSideEffects="true"
+                  name="Union All Input 2">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 2].Columns[created_at]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="created_at"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[created_at]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[created_at]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 2].Columns[create_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="create_timestamp"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[create_timestamp]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[create_timestamp]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 2].Columns[doctor_id]"
+                      cachedDataType="i4"
+                      cachedName="doctor_id"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[doctor_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[doctor_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 2].Columns[first_name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="first_name"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[first_name]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[first_name]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 2].Columns[last_name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="last_name"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[last_name]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[last_name]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 2].Columns[specialty]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="specialty"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[specialty]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[specialty]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 2].Columns[contact_number]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="contact_number"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[contact_number]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[contact_number]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 2].Columns[email]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="email"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[email]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[email]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 2].Columns[available_schedule]"
+                      cachedDataType="nText"
+                      cachedName="available_schedule"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[available_schedule]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[available_schedule]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 3]"
+                  dangling="true"
+                  hasSideEffects="true"
+                  name="Union All Input 3">
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 1]"
+                  name="Union All Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 1].Columns[created_at]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="created_at"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[created_at]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[created_at]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 1].Columns[create_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="create_timestamp"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[create_timestamp]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[create_timestamp]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 1].Columns[doctor_id]"
+                      cachedDataType="i4"
+                      cachedName="doctor_id"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[doctor_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[doctor_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 1].Columns[first_name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="first_name"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[first_name]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[first_name]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 1].Columns[last_name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="last_name"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[last_name]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[last_name]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 1].Columns[specialty]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="specialty"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[specialty]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[specialty]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 1].Columns[contact_number]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="contact_number"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[contact_number]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[contact_number]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 1].Columns[email]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="email"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[email]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[email]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 1].Columns[available_schedule]"
+                      cachedDataType="nText"
+                      cachedName="available_schedule"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[available_schedule]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[available_schedule]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1]"
+                  name="Union All Output 1">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[created_at]"
+                      name="created_at" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[create_timestamp]"
+                      name="create_timestamp" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[doctor_id]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[doctor_id]"
+                      name="doctor_id" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[first_name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[first_name]"
+                      name="first_name" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[last_name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[last_name]"
+                      name="last_name" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[specialty]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[specialty]"
+                      name="specialty" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[contact_number]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[contact_number]"
+                      name="contact_number" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[email]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[email]"
+                      name="email" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[available_schedule]"
+                      dataType="nText"
+                      lineageId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1].Columns[available_schedule]"
+                      name="available_schedule" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Doctors\Update Destination With Changes"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="Update Destination With Changes"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE DWH.D_Doctors
+SET is_last = 0, update_timestamp = GETDATE()
+WHERE doctor_id = ?
+AND is_last = 1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dim Doctors\Update Destination With Changes.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Dim Doctors\Update Destination With Changes.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Doctors\Update Destination With Changes.Inputs[OLE DB Command Input].Columns[doctor_id]"
+                      cachedDataType="i4"
+                      cachedName="doctor_id"
+                      externalMetadataColumnId="Package\Load Dim Doctors\Update Destination With Changes.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output].Columns[doctor_id]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Doctors\Update Destination With Changes.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="i4"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">17</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Doctors\Update Destination With Changes.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Load Dim Doctors\Update Destination With Changes.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Doctors\Update Destination With Changes.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Load Dim Doctors\Update Destination With Changes.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Update Destination With Changes.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Doctors\Update Destination With Changes.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Doctors\Update Destination With Changes.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Doctors\Update Destination With Changes.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Dim Doctors.Paths[Changed]"
+              endId="Package\Load Dim Doctors\Update Destination With Changes.Inputs[OLE DB Command Input]"
+              name="Changed"
+              startId="Package\Load Dim Doctors\Check for Record Change.Outputs[Changed]" />
+            <path
+              refId="Package\Load Dim Doctors.Paths[Derived Column Output]"
+              endId="Package\Load Dim Doctors\Load to Dim Doctors.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Dim Doctors.Paths[Lookup Match Output]"
+              endId="Package\Load Dim Doctors\Check for Record Change.Inputs[Conditional Split Input]"
+              name="Lookup Match Output"
+              startId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load Dim Doctors.Paths[Lookup No Match Output]"
+              endId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 1]"
+              name="Lookup No Match Output"
+              startId="Package\Load Dim Doctors\Check for Existing Records.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\Load Dim Doctors.Paths[OLE DB Command Output]"
+              endId="Package\Load Dim Doctors\Union All.Inputs[Union All Input 2]"
+              name="OLE DB Command Output"
+              startId="Package\Load Dim Doctors\Update Destination With Changes.Outputs[OLE DB Command Output]" />
+            <path
+              refId="Package\Load Dim Doctors.Paths[OLE DB Source Output]"
+              endId="Package\Load Dim Doctors\Check for Existing Records.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load Dim Doctors\Load From STG_Doctors.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Load Dim Doctors.Paths[Union All Output 1]"
+              endId="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp.Inputs[Derived Column Input]"
+              name="Union All Output 1"
+              startId="Package\Load Dim Doctors\Union All.Outputs[Union All Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load STG_Doctors"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{F4BF27A1-FDA5-49B0-B3D5-88D23075CB38}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load STG_Doctors"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load STG_Doctors\Calculating Create Time Stamp"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Calculating Create Time Stamp"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load STG_Doctors\Calculating Create Time Stamp.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load STG_Doctors\Calculating Create Time Stamp.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load STG_Doctors\Calculating Create Time Stamp.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Calculating Create Time Stamp.Outputs[Derived Column Output].Columns[o_create_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load STG_Doctors\Calculating Create Time Stamp.Outputs[Derived Column Output].Columns[o_create_timestamp]"
+                      name="o_create_timestamp"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load STG_Doctors\Calculating Create Time Stamp.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load STG_Doctors\Calculating Create Time Stamp.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Calculating Create Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\Calculating Create Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Calculating Create Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\Calculating Create Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load STG_Doctors\Check for Existing Records"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Check for Existing Records"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Doctors]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Doctors]) [refTable]
+where [refTable].[doctor_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="doctor_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="first_name" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="last_name" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="specialty" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="contact_number" dataType="DT_WSTR" length="15" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="email" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="available_schedule" dataType="DT_NTEXT" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="created_at" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[doctor_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load STG_Doctors\Check for Existing Records.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load STG_Doctors\Check for Existing Records.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\Check for Existing Records.Inputs[Lookup Input].Columns[doctor_id]"
+                      cachedDataType="i4"
+                      cachedName="doctor_id"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[doctor_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">doctor_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load STG_Doctors\Check for Existing Records.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load STG_Doctors\Check for Existing Records.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[first_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copy Column"
+                      length="50"
+                      lineageId="Package\Load STG_Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[first_name]"
+                      name="first_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">first_name</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[last_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copy Column"
+                      length="50"
+                      lineageId="Package\Load STG_Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[last_name]"
+                      name="last_name"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">last_name</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[doctor_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load STG_Doctors\Check for Existing Records.Outputs[Lookup Match Output].Columns[doctor_id]"
+                      name="doctor_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">doctor_id</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load STG_Doctors\Check for Existing Records.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load STG_Doctors\Check for Existing Records.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load STG_Doctors\Check for Existing Records.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load STG_Doctors\Check for Existing Records.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load STG_Doctors\Load From Doctors Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Load From Doctors Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable">User::sql_select_statement</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load STG_Doctors\Load From Doctors Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[doctor_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].ExternalColumns[doctor_id]"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[doctor_id]"
+                      name="doctor_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[first_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].ExternalColumns[first_name]"
+                      length="50"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[first_name]"
+                      name="first_name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[last_name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].ExternalColumns[last_name]"
+                      length="50"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[last_name]"
+                      name="last_name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[specialty]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].ExternalColumns[specialty]"
+                      length="100"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[specialty]"
+                      name="specialty"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[contact_number]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].ExternalColumns[contact_number]"
+                      length="15"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[contact_number]"
+                      name="contact_number"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[email]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].ExternalColumns[email]"
+                      length="100"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[email]"
+                      name="email"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[available_schedule]"
+                      dataType="nText"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].ExternalColumns[available_schedule]"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[available_schedule]"
+                      name="available_schedule"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[created_at]"
+                      name="created_at"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].ExternalColumns[doctor_id]"
+                      dataType="i4"
+                      name="doctor_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].ExternalColumns[first_name]"
+                      dataType="wstr"
+                      length="50"
+                      name="first_name" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].ExternalColumns[last_name]"
+                      dataType="wstr"
+                      length="50"
+                      name="last_name" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].ExternalColumns[specialty]"
+                      dataType="wstr"
+                      length="100"
+                      name="specialty" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].ExternalColumns[contact_number]"
+                      dataType="wstr"
+                      length="15"
+                      name="contact_number" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].ExternalColumns[email]"
+                      dataType="wstr"
+                      length="100"
+                      name="email" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].ExternalColumns[available_schedule]"
+                      dataType="nText"
+                      name="available_schedule" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp"
+                      name="created_at" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[doctor_id]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[doctor_id]"
+                      name="doctor_id" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[first_name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[first_name]"
+                      name="first_name" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[last_name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[last_name]"
+                      name="last_name" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[specialty]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[specialty]"
+                      name="specialty" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[contact_number]"
+                      dataType="wstr"
+                      length="15"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[contact_number]"
+                      name="contact_number" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[email]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[email]"
+                      name="email" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[available_schedule]"
+                      dataType="nText"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[available_schedule]"
+                      name="available_schedule" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      name="created_at" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load STG_Doctors\Loaf to STG_Doctors"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Loaf to STG_Doctors"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[STG].[Doctors]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="IgnoreFailure"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].Columns[contact_number]"
+                      cachedDataType="wstr"
+                      cachedLength="15"
+                      cachedName="contact_number"
+                      externalMetadataColumnId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[contact_number]"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[contact_number]" />
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].Columns[email]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="email"
+                      externalMetadataColumnId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[email]"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[email]" />
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].Columns[available_schedule]"
+                      cachedDataType="nText"
+                      cachedName="available_schedule"
+                      externalMetadataColumnId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[available_schedule]"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[available_schedule]" />
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].Columns[doctor_id]"
+                      cachedDataType="i4"
+                      cachedName="doctor_id"
+                      externalMetadataColumnId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[doctor_id]"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[doctor_id]" />
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].Columns[first_name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="first_name"
+                      externalMetadataColumnId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[first_name]"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[first_name]" />
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].Columns[last_name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="last_name"
+                      externalMetadataColumnId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[last_name]"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[last_name]" />
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].Columns[specialty]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="specialty"
+                      externalMetadataColumnId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[specialty]"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[specialty]" />
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].Columns[created_at]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="created_at"
+                      externalMetadataColumnId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[created_at]"
+                      lineageId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output].Columns[created_at]" />
+                    <inputColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].Columns[o_create_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="o_create_timestamp"
+                      externalMetadataColumnId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      lineageId="Package\Load STG_Doctors\Calculating Create Time Stamp.Outputs[Derived Column Output].Columns[o_create_timestamp]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[doctor_id]"
+                      dataType="i4"
+                      name="doctor_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[first_name]"
+                      dataType="wstr"
+                      length="50"
+                      name="first_name" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[last_name]"
+                      dataType="wstr"
+                      length="50"
+                      name="last_name" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[contact_number]"
+                      dataType="wstr"
+                      length="15"
+                      name="contact_number" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[email]"
+                      dataType="wstr"
+                      length="100"
+                      name="email" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[available_schedule]"
+                      dataType="nText"
+                      name="available_schedule" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[specialty]"
+                      dataType="wstr"
+                      length="100"
+                      name="specialty" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp"
+                      name="created_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      name="create_timestamp" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\Loaf to STG_Doctors.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load STG_Doctors\Loaf to STG_Doctors.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Doctors\Loaf to STG_Doctors.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load STG_Doctors.Paths[Derived Column Output]"
+              endId="Package\Load STG_Doctors\Loaf to STG_Doctors.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load STG_Doctors\Calculating Create Time Stamp.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load STG_Doctors.Paths[Lookup Match Output]"
+              endId="Package\Load STG_Doctors\Calculating Create Time Stamp.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\Load STG_Doctors\Check for Existing Records.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load STG_Doctors.Paths[OLE DB Source Output]"
+              endId="Package\Load STG_Doctors\Check for Existing Records.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load STG_Doctors\Load From Doctors Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Trancate STG Table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{9b8b0909-0ed7-49a5-a406-1ab30403cbac}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Trancate STG Table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{87D8A10E-6FB5-4C23-A3BF-9BC10C961A14}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE STG.Doctors;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update Conf Table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{6F2354B4-9BFA-4B4F-9E52-4F53C0DF52C1}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update Conf Table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{87D8A10E-6FB5-4C23-A3BF-9BC10C961A14}"
+          SQLTask:SqlStatementSource="UPDATE STG.Conf_Table&#xA;SET          last_extract_date = ISNULL&#xA;                      ((SELECT MAX(created_at) AS Expr1&#xA;                        FROM      STG.Doctors), last_extract_date)&#xA;WHERE  (table_name = 'Doctors')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{2E76D1A8-9A40-4A63-A279-EED67A6F2E21}"
+      DTS:From="Package\Trancate STG Table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Get last Extract Date" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{327D1B10-EDCA-4F48-8200-76D62BDF576B}"
+      DTS:From="Package\Get last Extract Date"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Load STG_Doctors" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{F48B1261-C380-4D69-8D02-2CBC2A3147E5}"
+      DTS:From="Package\Load STG_Doctors"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Update Conf Table" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{F533DA19-7FFC-4037-B0AD-393934816E24}"
+      DTS:From="Package\Update Conf Table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Load Dim Doctors" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="192,42"
+          Id="Package\Get last Extract Date"
+          TopLeft="258.333317579495,101.599999439518" />
+        <NodeLayout
+          Size="167,42"
+          Id="Package\Load Dim Doctors"
+          TopLeft="267.666650457515,344.266664418711" />
+        <NodeLayout
+          Size="173,42"
+          Id="Package\Load STG_Doctors"
+          TopLeft="262.833317716089,175.999998915195" />
+        <NodeLayout
+          Size="178,42"
+          Id="Package\Trancate STG Table"
+          TopLeft="264.833317716089,27.266664418711" />
+        <NodeLayout
+          Size="184,42"
+          Id="Package\Update Conf Table"
+          TopLeft="261.833317442901,261.799998318553" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="354.083317647792,69.266664418711">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.3333350208067"
+              Start="0,0"
+              End="0,24.8333350208067">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.8333350208067" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="351.833317647792,143.599999439518">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.3999994756773"
+              Start="0,0"
+              End="0,24.8999994756773">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.8999994756773" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="351.583317579495,217.999998915195">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,43.799999403358"
+              Start="0,0"
+              End="0,36.299999403358">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.299999403358" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="352.499983950208,303.799998318553">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40.466666100158"
+              Start="0,0"
+              End="0,32.966666100158">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.966666100158" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load Dim Doctors">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="206,42"
+          Id="Package\Load Dim Doctors\Check for Record Change"
+          TopLeft="390.999991476536,175.799997153878" />
+        <NodeLayout
+          Size="202,42"
+          Id="Package\Load Dim Doctors\Load From STG_Doctors"
+          TopLeft="217.999993816018,13.9999996870756" />
+        <NodeLayout
+          Size="244,42"
+          Id="Package\Load Dim Doctors\Update Destination With Changes"
+          TopLeft="412.999991223216,254.199996259809" />
+        <NodeLayout
+          Size="123,42"
+          Id="Package\Load Dim Doctors\Union All"
+          TopLeft="246,230" />
+        <NodeLayout
+          Size="338,42"
+          Id="Package\Load Dim Doctors\Calculating Create Time Stamp and End Time Stamp"
+          TopLeft="158.999993756414,311.799995604158" />
+        <NodeLayout
+          Size="179,42"
+          Id="Package\Load Dim Doctors\Load to Dim Doctors"
+          TopLeft="226.999994799495,384.799992370606" />
+        <EdgeLayout
+          Id="Package\Load Dim Doctors.Paths[Derived Column Output]"
+          TopLeft="327.999993756414,353.799995604158">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-11.4999989569191,30.999996766448"
+              Start="0,0"
+              End="-11.4999989569191,23.499996766448">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.499998383224" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.499998383224"
+                    Point2="0,15.499998383224"
+                    Point3="-4,15.499998383224" />
+                  <mssgle:LineSegment
+                    End="-7.49999895691906,15.499998383224" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-7.49999895691906,15.499998383224"
+                    Point2="-11.4999989569191,15.499998383224"
+                    Point3="-11.4999989569191,19.499998383224" />
+                  <mssgle:LineSegment
+                    End="-11.4999989569191,23.499996766448" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Doctors.Paths[Changed]"
+          TopLeft="493.999991476536,217.799997153878">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="40.99999974668,36.399999105931"
+              Start="0,0"
+              End="40.99999974668,28.899999105931">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.1999995529655" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.1999995529655"
+                    Point2="0,18.1999995529655"
+                    Point3="4,18.1999995529655" />
+                  <mssgle:LineSegment
+                    End="36.99999974668,18.1999995529655" />
+                  <mssgle:CubicBezierSegment
+                    Point1="36.99999974668,18.1999995529655"
+                    Point2="40.99999974668,18.1999995529655"
+                    Point3="40.99999974668,22.1999995529655" />
+                  <mssgle:LineSegment
+                    End="40.99999974668,28.899999105931" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0.624492060839998,23.1999995529655,39.751015625,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Doctors.Paths[Union All Output 1]"
+          TopLeft="307.5,272">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="20.499993756414,39.799995604158"
+              Start="0,0"
+              End="20.499993756414,32.299995604158">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.899997802079" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.899997802079"
+                    Point2="0,19.899997802079"
+                    Point3="4,19.899997802079" />
+                  <mssgle:LineSegment
+                    End="16.499993756414,19.899997802079" />
+                  <mssgle:CubicBezierSegment
+                    Point1="16.499993756414,19.899997802079"
+                    Point2="20.499993756414,19.899997802079"
+                    Point3="20.499993756414,23.899997802079" />
+                  <mssgle:LineSegment
+                    End="20.499993756414,32.299995604158" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Doctors.Paths[OLE DB Command Output]"
+          TopLeft="412.999991223216,275.199996259809">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-43.9999912232161,-24.199996259809"
+              Start="0,0"
+              End="-36.4999912232161,-24.199996259809">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-17.999995611608,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-17.999995611608,0"
+                    Point2="-21.999995611608,0"
+                    Point3="-21.999995611608,-4" />
+                  <mssgle:LineSegment
+                    End="-21.999995611608,-20.199996259809" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-21.999995611608,-20.199996259809"
+                    Point2="-21.999995611608,-24.199996259809"
+                    Point3="-25.999995611608,-24.199996259809" />
+                  <mssgle:LineSegment
+                    End="-36.4999912232161,-24.199996259809" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="211,42"
+          Id="Package\Load Dim Doctors\Check for Existing Records"
+          TopLeft="213.999993532896,92.999998435378" />
+        <EdgeLayout
+          Id="Package\Load Dim Doctors.Paths[Lookup Match Output]"
+          TopLeft="353.333326866229,134.999998435378">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="140.666664610307,40.7999987185"
+              Start="0,0"
+              End="140.666664610307,33.2999987185">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.5042327835889" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.5042327835889"
+                    Point2="0,16.5042327835889"
+                    Point3="4,16.5042327835889" />
+                  <mssgle:LineSegment
+                    End="136.666664610307,16.5042327835889" />
+                  <mssgle:CubicBezierSegment
+                    Point1="136.666664610307,16.5042327835889"
+                    Point2="140.666664610307,16.5042327835889"
+                    Point3="140.666664610307,20.5042327835889" />
+                  <mssgle:LineSegment
+                    End="140.666664610307,33.2999987185" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="22.1419455864033,21.5042327835889,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Doctors.Paths[Lookup No Match Output]"
+          TopLeft="285.666660199563,134.999998435378">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="21.8333398004373,95.000001564622"
+              Start="0,0"
+              End="21.8333398004373,87.500001564622">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.428975233102" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,34.428975233102"
+                    Point2="0,38.428975233102"
+                    Point3="4,38.428975233102" />
+                  <mssgle:LineSegment
+                    End="17.8333398004373,38.428975233102" />
+                  <mssgle:CubicBezierSegment
+                    Point1="17.8333398004373,38.428975233102"
+                    Point2="21.8333398004373,38.428975233102"
+                    Point3="21.8333398004373,42.428975233102" />
+                  <mssgle:LineSegment
+                    End="21.8333398004373,87.500001564622" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-44.8897168185313,43.428975233102,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Doctors.Paths[OLE DB Source Output]"
+          TopLeft="319.249993674457,55.9999996870756">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,36.9999987483024"
+              Start="0,0"
+              End="0,29.4999987483024">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.4999987483024" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Dim Doctors\Load From STG_Doctors">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Dim Doctors\Load to Dim Doctors">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load STG_Doctors">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="211,42"
+          Id="Package\Load STG_Doctors\Load From Doctors Source"
+          TopLeft="232.99999371171,23.9999995231629" />
+        <NodeLayout
+          Size="211,42"
+          Id="Package\Load STG_Doctors\Check for Existing Records"
+          TopLeft="235.999993488193,99.999998539686" />
+        <NodeLayout
+          Size="232,42"
+          Id="Package\Load STG_Doctors\Calculating Create Time Stamp"
+          TopLeft="229.333328872919,198.999996304512" />
+        <NodeLayout
+          Size="182,42"
+          Id="Package\Load STG_Doctors\Loaf to STG_Doctors"
+          TopLeft="251.999995902181,282.166665482024" />
+        <EdgeLayout
+          Id="Package\Load STG_Doctors.Paths[OLE DB Source Output]"
+          TopLeft="339.999993599951,65.9999995231629">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.9999990165231"
+              Start="0,0"
+              End="0,26.4999990165231">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.4999990165231" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load STG_Doctors.Paths[Lookup Match Output]"
+          TopLeft="343.416661180556,141.999998539686">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,56.999997764826"
+              Start="0,0"
+              End="0,49.499997764826">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,49.499997764826" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,18.945311382413,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load STG_Doctors.Paths[Derived Column Output]"
+          TopLeft="344.16666238755,240.999996304512">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,41.166669177512"
+              Start="0,0"
+              End="0,33.666669177512">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.666669177512" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load STG_Doctors\Load From Doctors Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load STG_Doctors\Check for Existing Records">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Doctors]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load STG_Doctors\Loaf to STG_Doctors">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Dim Doctors\Check for Existing Records">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[DWH].[D_Doctors]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

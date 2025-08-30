@@ -1,0 +1,1228 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/6/2025 1:13:03 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-BBK76R8"
+  DTS:CreatorName="DESKTOP-BBK76R8\ma902"
+  DTS:DTSID="{BA9C2007-894B-4DC3-98FC-155A2DF4087F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="FactAppointments"
+  DTS:PackageType="5"
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{A728312D-33F1-426C-B0BD-2F08953EC805}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{26A5F173-FDC2-4EC2-BF37-2EF41DC830BB}"
+      DTS:ObjectName="DESKTOP-BBK76R8.HMS_DWH">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-BBK76R8;Initial Catalog=HMS_DWH;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-FactAppointments-{26A5F173-FDC2-4EC2-BF37-2EF41DC830BB}DESKTOP-BBK76R8.HMS_DWH;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{FC059E25-62B5-4F93-BC0C-C7E77E0658B3}"
+      DTS:ObjectName="DESKTOP-BBK76R8.HospitalManagementSystem">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-BBK76R8;Initial Catalog=HospitalManagementSystem;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-FactAppointments-{FC059E25-62B5-4F93-BC0C-C7E77E0658B3}DESKTOP-BBK76R8.HospitalManagementSystem;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[تسنيم\MYSQLSERVER.HMS_DWH]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{91986AE9-61B8-48D1-A409-9A98DA1A1D0B}"
+      DTS:ObjectName="تسنيم\MYSQLSERVER.HMS_DWH">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=تسنيم\MYSQLSERVER;Initial Catalog=HMS_DWH;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-FactAppointmentt-{91986AE9-61B8-48D1-A409-9A98DA1A1D0B}تسنيم\MYSQLSERVER.HMS_DWH;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[تسنيم\MYSQLSERVER.HospitalManagementSystem]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{4044BABC-3282-4AF9-AAEC-DB7B052179AB}"
+      DTS:ObjectName="تسنيم\MYSQLSERVER.HospitalManagementSystem">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=تسنيم\MYSQLSERVER;Initial Catalog=HospitalManagementSystem;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-FactAppointmentt-{4044BABC-3282-4AF9-AAEC-DB7B052179AB}تسنيم\MYSQLSERVER.HospitalManagementSystem;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load to Fact Appointment"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{9b8fa810-4148-489e-bfd9-3a84cb923475}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load to Fact Appointment"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load to Fact Appointment\Calculating Create Time Stamp"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Calculating Create Time Stamp"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load to Fact Appointment\Calculating Create Time Stamp.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load to Fact Appointment\Calculating Create Time Stamp.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load to Fact Appointment\Calculating Create Time Stamp.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\Calculating Create Time Stamp.Outputs[Derived Column Output].Columns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load to Fact Appointment\Calculating Create Time Stamp.Outputs[Derived Column Output].Columns[create_timestamp]"
+                      name="create_timestamp"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load to Fact Appointment\Calculating Create Time Stamp.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load to Fact Appointment\Calculating Create Time Stamp.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\Calculating Create Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load to Fact Appointment\Calculating Create Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\Calculating Create Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load to Fact Appointment\Calculating Create Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load to Fact Appointment\From Appointment source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="From Appointment source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[DWH].[D_Appointments]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+    a.patient_id,
+    a.doctor_id,
+    COUNT(*) AS no_of_appointments,
+    MIN(a.appointment_date) AS appointment_date,
+    MIN(a.appointment_time) AS appointment_time,
+    GETDATE() AS create_timestamp
+FROM STG.Appointments a
+GROUP BY 
+    a.patient_id,
+    a.doctor_id;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load to Fact Appointment\From Appointment source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[patient_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].ExternalColumns[patient_id]"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[patient_id]"
+                      name="patient_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[doctor_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].ExternalColumns[doctor_id]"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[doctor_id]"
+                      name="doctor_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].ExternalColumns[create_timestamp]"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[create_timestamp]"
+                      name="create_timestamp"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[no_of_appointments]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].ExternalColumns[no_of_appointments]"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[no_of_appointments]"
+                      name="no_of_appointments"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[appointment_date]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].ExternalColumns[appointment_date]"
+                      length="10"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[appointment_date]"
+                      name="appointment_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[appointment_time]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].ExternalColumns[appointment_time]"
+                      length="16"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[appointment_time]"
+                      name="appointment_time"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].ExternalColumns[patient_id]"
+                      dataType="i4"
+                      name="patient_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].ExternalColumns[doctor_id]"
+                      dataType="i4"
+                      name="doctor_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].ExternalColumns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      name="create_timestamp" />
+                    <externalMetadataColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].ExternalColumns[no_of_appointments]"
+                      dataType="i4"
+                      name="no_of_appointments" />
+                    <externalMetadataColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].ExternalColumns[appointment_date]"
+                      dataType="wstr"
+                      length="10"
+                      name="appointment_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].ExternalColumns[appointment_time]"
+                      dataType="wstr"
+                      length="16"
+                      name="appointment_time" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Error Output].Columns[patient_id]"
+                      dataType="i4"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Error Output].Columns[patient_id]"
+                      name="patient_id" />
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Error Output].Columns[doctor_id]"
+                      dataType="i4"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Error Output].Columns[doctor_id]"
+                      name="doctor_id" />
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Error Output].Columns[no_of_appointments]"
+                      dataType="i4"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Error Output].Columns[no_of_appointments]"
+                      name="no_of_appointments" />
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Error Output].Columns[appointment_date]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Error Output].Columns[appointment_date]"
+                      name="appointment_date" />
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Error Output].Columns[appointment_time]"
+                      dataType="wstr"
+                      length="16"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Error Output].Columns[appointment_time]"
+                      name="appointment_time" />
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Error Output].Columns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Error Output].Columns[create_timestamp]"
+                      name="create_timestamp" />
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load to Fact Appointment\Get Date Key"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Get Date Key"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load to Fact Appointment\Get Date Key.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load to Fact Appointment\Get Date Key.Inputs[Derived Column Input].Columns[appointment_date]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="appointment_date"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[appointment_date]" />
+                    <inputColumn
+                      refId="Package\Load to Fact Appointment\Get Date Key.Inputs[Derived Column Input].Columns[appointment_time]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="appointment_time"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[appointment_time]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load to Fact Appointment\Get Date Key.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load to Fact Appointment\Get Date Key.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\Get Date Key.Outputs[Derived Column Output].Columns[date_key_1]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load to Fact Appointment\Get Date Key.Outputs[Derived Column Output].Columns[date_key_1]"
+                      name="date_key_1"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I4)([REPLACE]([LEFT]((DT_WSTR,50)(DT_DBTIMESTAMP)#{Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[appointment_date]},10),"-",""))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I4)(REPLACE(LEFT((DT_WSTR,50)(DT_DBTIMESTAMP)appointment_date,10),"-",""))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\Get Date Key.Outputs[Derived Column Output].Columns[date_key_2]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="5"
+                      lineageId="Package\Load to Fact Appointment\Get Date Key.Outputs[Derived Column Output].Columns[date_key_2]"
+                      name="date_key_2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[LEFT](#{Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[appointment_time]},5)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">LEFT(appointment_time,5)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load to Fact Appointment\Get Date Key.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load to Fact Appointment\Get Date Key.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\Get Date Key.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load to Fact Appointment\Get Date Key.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\Get Date Key.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load to Fact Appointment\Get Date Key.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load to Fact Appointment\Get Doctor Key"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Get Doctor Key"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [DWH].[D_Doctors]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [DWH].[D_Doctors]) [refTable]
+where [refTable].[doctor_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="doctor_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="first_name" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="last_name" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="specialty" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="contact_number" dataType="DT_WSTR" length="15" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="email" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="available_schedule" dataType="DT_NTEXT" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="create_timestamp" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="update_timestamp" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="is_last" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[doctor_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load to Fact Appointment\Get Doctor Key.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load to Fact Appointment\Get Doctor Key.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load to Fact Appointment\Get Doctor Key.Inputs[Lookup Input].Columns[doctor_id]"
+                      cachedDataType="i4"
+                      cachedName="doctor_id"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[doctor_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">doctor_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load to Fact Appointment\Get Doctor Key.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load to Fact Appointment\Get Doctor Key.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\Get Doctor Key.Outputs[Lookup Match Output].Columns[doctor_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load to Fact Appointment\Get Doctor Key.Outputs[Lookup Match Output].Columns[doctor_id]"
+                      name="doctor_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">doctor_id</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load to Fact Appointment\Get Doctor Key.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load to Fact Appointment\Get Doctor Key.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load to Fact Appointment\Get Doctor Key.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load to Fact Appointment\Get Doctor Key.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\Get Doctor Key.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load to Fact Appointment\Get Doctor Key.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\Get Doctor Key.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load to Fact Appointment\Get Doctor Key.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load to Fact Appointment\Get Patient Key"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Get Patient Key"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [DWH].[D_Patients]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [DWH].[D_Patients]) [refTable]
+where [refTable].[patient_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="patient_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="first_name" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="last_name" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="date_of_birth" dataType="DT_WSTR" length="10" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="gender" dataType="DT_STR" length="1" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="contact_number" dataType="DT_WSTR" length="15" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="address" dataType="DT_WSTR" length="255" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="email" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="medical_history" dataType="DT_NTEXT" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="is_last" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="create_timestamp" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="update_timestamp" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[patient_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load to Fact Appointment\Get Patient Key.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load to Fact Appointment\Get Patient Key.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load to Fact Appointment\Get Patient Key.Inputs[Lookup Input].Columns[patient_id]"
+                      cachedDataType="i4"
+                      cachedName="patient_id"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[patient_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">patient_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load to Fact Appointment\Get Patient Key.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load to Fact Appointment\Get Patient Key.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\Get Patient Key.Outputs[Lookup Match Output].Columns[patient_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load to Fact Appointment\Get Patient Key.Outputs[Lookup Match Output].Columns[patient_id]"
+                      name="patient_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">patient_id</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load to Fact Appointment\Get Patient Key.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load to Fact Appointment\Get Patient Key.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load to Fact Appointment\Get Patient Key.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load to Fact Appointment\Get Patient Key.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\Get Patient Key.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load to Fact Appointment\Get Patient Key.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\Get Patient Key.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load to Fact Appointment\Get Patient Key.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load to Fact Appointment\Load To Appointment Fact Table"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Load To Appointment Fact Table"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[DWH].[FactAppointments]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].Columns[patient_id]"
+                      cachedDataType="i4"
+                      cachedName="patient_id"
+                      externalMetadataColumnId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].ExternalColumns[patient_key]"
+                      lineageId="Package\Load to Fact Appointment\Get Patient Key.Outputs[Lookup Match Output].Columns[patient_id]" />
+                    <inputColumn
+                      refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].Columns[doctor_id]"
+                      cachedDataType="i4"
+                      cachedName="doctor_id"
+                      externalMetadataColumnId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].ExternalColumns[doctor_key]"
+                      lineageId="Package\Load to Fact Appointment\Get Doctor Key.Outputs[Lookup Match Output].Columns[doctor_id]" />
+                    <inputColumn
+                      refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].Columns[no_of_appointments]"
+                      cachedDataType="i4"
+                      cachedName="no_of_appointments"
+                      externalMetadataColumnId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].ExternalColumns[no_of_aapointments]"
+                      lineageId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output].Columns[no_of_appointments]" />
+                    <inputColumn
+                      refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].Columns[create_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="create_timestamp"
+                      externalMetadataColumnId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      lineageId="Package\Load to Fact Appointment\Calculating Create Time Stamp.Outputs[Derived Column Output].Columns[create_timestamp]" />
+                    <inputColumn
+                      refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].Columns[date_key_1]"
+                      cachedDataType="i4"
+                      cachedName="date_key_1"
+                      externalMetadataColumnId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].ExternalColumns[appointment_date]"
+                      lineageId="Package\Load to Fact Appointment\Get Date Key.Outputs[Derived Column Output].Columns[date_key_1]" />
+                    <inputColumn
+                      refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].Columns[date_key_2]"
+                      cachedDataType="wstr"
+                      cachedLength="5"
+                      cachedName="date_key_2"
+                      externalMetadataColumnId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].ExternalColumns[appointment_time]"
+                      lineageId="Package\Load to Fact Appointment\Get Date Key.Outputs[Derived Column Output].Columns[date_key_2]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].ExternalColumns[app_id]"
+                      dataType="i4"
+                      name="app_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].ExternalColumns[patient_key]"
+                      dataType="i4"
+                      name="patient_key" />
+                    <externalMetadataColumn
+                      refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].ExternalColumns[doctor_key]"
+                      dataType="i4"
+                      name="doctor_key" />
+                    <externalMetadataColumn
+                      refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].ExternalColumns[appointment_date]"
+                      dataType="wstr"
+                      length="10"
+                      name="appointment_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].ExternalColumns[appointment_time]"
+                      dataType="wstr"
+                      length="16"
+                      name="appointment_time" />
+                    <externalMetadataColumn
+                      refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      name="create_timestamp" />
+                    <externalMetadataColumn
+                      refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input].ExternalColumns[no_of_aapointments]"
+                      dataType="i4"
+                      name="no_of_aapointments" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load to Fact Appointment.Paths[Derived Column Output]"
+              endId="Package\Load to Fact Appointment\Load To Appointment Fact Table.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load to Fact Appointment\Calculating Create Time Stamp.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load to Fact Appointment.Paths[Derived Column Output1]"
+              endId="Package\Load to Fact Appointment\Get Doctor Key.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\Load to Fact Appointment\Get Date Key.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load to Fact Appointment.Paths[Lookup Match Output]"
+              endId="Package\Load to Fact Appointment\Get Patient Key.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load to Fact Appointment\Get Doctor Key.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load to Fact Appointment.Paths[Lookup Match Output1]"
+              endId="Package\Load to Fact Appointment\Calculating Create Time Stamp.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\Load to Fact Appointment\Get Patient Key.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load to Fact Appointment.Paths[OLE DB Source Output]"
+              endId="Package\Load to Fact Appointment\Get Date Key.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load to Fact Appointment\From Appointment source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="205,42"
+          Id="Package\Load to Fact Appointment"
+          TopLeft="270,135" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load to Fact Appointment">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="156,42"
+          Id="Package\Load to Fact Appointment\Get Patient Key"
+          TopLeft="299.166666848792,246.900000470082" />
+        <NodeLayout
+          Size="205,42"
+          Id="Package\Load to Fact Appointment\From Appointment source"
+          TopLeft="270.5,20.5" />
+        <NodeLayout
+          Size="160,42"
+          Id="Package\Load to Fact Appointment\Get Date Key"
+          TopLeft="297.5,90.5" />
+        <NodeLayout
+          Size="154,42"
+          Id="Package\Load to Fact Appointment\Get Doctor Key"
+          TopLeft="295.000000409782,165.900000289281" />
+        <NodeLayout
+          Size="239,42"
+          Id="Package\Load to Fact Appointment\Load To Appointment Fact Table"
+          TopLeft="263.5,410" />
+        <NodeLayout
+          Size="232,42"
+          Id="Package\Load to Fact Appointment\Calculating Create Time Stamp"
+          TopLeft="267.666667076449,335.204274855541" />
+        <EdgeLayout
+          Id="Package\Load to Fact Appointment.Paths[OLE DB Source Output]"
+          TopLeft="375.25,62.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,28"
+              Start="0,0"
+              End="0,20.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load to Fact Appointment.Paths[Lookup Match Output1]"
+          TopLeft="380.416666962621,288.900000470082">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,46.304274385459"
+              Start="0,0"
+              End="0,38.804274385459">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.804274385459" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,13.5974496927295,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load to Fact Appointment.Paths[Lookup Match Output]"
+          TopLeft="374.583333629287,207.900000289281">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39.000000180801"
+              Start="0,0"
+              End="0,31.500000180801">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.500000180801" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,9.9453125904005,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load to Fact Appointment.Paths[Derived Column Output1]"
+          TopLeft="374.750000204891,132.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.400000289281"
+              Start="0,0"
+              End="0,25.900000289281">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.900000289281" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load to Fact Appointment.Paths[Derived Column Output]"
+          TopLeft="383.333333538225,377.204274855541">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.795725144459"
+              Start="0,0"
+              End="0,25.295725144459">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.295725144459" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load to Fact Appointment\Get Patient Key">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[DWH].[D_Patients]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load to Fact Appointment\From Appointment source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load to Fact Appointment\Get Doctor Key">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[DWH].[D_Doctors]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load to Fact Appointment\Load To Appointment Fact Table">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

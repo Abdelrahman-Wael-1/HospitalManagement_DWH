@@ -1,0 +1,1745 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/4/2025 3:28:16 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-BBK76R8"
+  DTS:CreatorName="DESKTOP-BBK76R8\ma902"
+  DTS:DTSID="{FFD0F2CC-E124-4E92-ABD7-065CC8D54545}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="81"
+  DTS:VersionGUID="{968C0061-16C9-4F4D-8385-F73A7D05194B}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-ACJHJ2V\SQLEXPRESS.HMS_DWH]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{32E416A7-201D-4C8F-83AA-F8E6E727EC35}"
+      DTS:ObjectName="DESKTOP-ACJHJ2V\SQLEXPRESS.HMS_DWH">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-ACJHJ2V\SQLEXPRESS;Initial Catalog=HMS_DWH;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-FactPharmacyStock-{32E416A7-201D-4C8F-83AA-F8E6E727EC35}DESKTOP-ACJHJ2V\SQLEXPRESS.HMS_DWH;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{760C5117-CCEA-4D8C-B5BD-58D68A765171}"
+      DTS:ObjectName="DESKTOP-BBK76R8.HMS_DWH">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-BBK76R8;Initial Catalog=HMS_DWH;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{760C5117-CCEA-4D8C-B5BD-58D68A765171}DESKTOP-BBK76R8.HMS_DWH;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH 1]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{26A5F173-FDC2-4EC2-BF37-2EF41DC830BB}"
+      DTS:ObjectName="DESKTOP-BBK76R8.HMS_DWH 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-BBK76R8;Initial Catalog=HMS_DWH;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-FactAppointments-{26A5F173-FDC2-4EC2-BF37-2EF41DC830BB}DESKTOP-BBK76R8.HMS_DWH;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{C82952EB-9B05-44F6-B1A8-C93A3B6248B7}"
+      DTS:ObjectName="DESKTOP-BBK76R8.HospitalManagementSystem">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-BBK76R8;Initial Catalog=HospitalManagementSystem;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{C82952EB-9B05-44F6-B1A8-C93A3B6248B7}DESKTOP-BBK76R8.HospitalManagementSystem;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load To Fact Billing"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{97cf2e08-4ed5-489d-b8c4-8de6f42030f3}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load To Fact Billing"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Calculating Insurance Coverage Amount and Calculating Create Time Stamp"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Inputs[Derived Column Input].Columns[total_amount]"
+                      cachedDataType="numeric"
+                      cachedName="total_amount"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[total_amount]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Outputs[Derived Column Output].Columns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Outputs[Derived Column Output].Columns[create_timestamp]"
+                      name="create_timestamp"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Outputs[Derived Column Output].Columns[insurance_covered_amount]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Outputs[Derived Column Output].Columns[insurance_covered_amount]"
+                      name="insurance_covered_amount"
+                      precision="13"
+                      scale="3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[total_amount]} * 0.8</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">total_amount * 0.8</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load To Fact Billing\Calculating Patient Paid Amount"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Calculating Patient Paid Amount"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load To Fact Billing\Calculating Patient Paid Amount.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Calculating Patient Paid Amount.Inputs[Derived Column Input].Columns[total_amount]"
+                      cachedDataType="numeric"
+                      cachedName="total_amount"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[total_amount]" />
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Calculating Patient Paid Amount.Inputs[Derived Column Input].Columns[payment_status]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="payment_status"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[payment_status]" />
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Calculating Patient Paid Amount.Inputs[Derived Column Input].Columns[insurance_covered_amount]"
+                      cachedDataType="numeric"
+                      cachedName="insurance_covered_amount"
+                      cachedPrecision="13"
+                      cachedScale="3"
+                      lineageId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Outputs[Derived Column Output].Columns[insurance_covered_amount]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load To Fact Billing\Calculating Patient Paid Amount.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load To Fact Billing\Calculating Patient Paid Amount.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Calculating Patient Paid Amount.Outputs[Derived Column Output].Columns[patient_paid_amount]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load To Fact Billing\Calculating Patient Paid Amount.Outputs[Derived Column Output].Columns[patient_paid_amount]"
+                      name="patient_paid_amount"
+                      precision="14"
+                      scale="3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[payment_status]} == "Paid" ? #{Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[total_amount]} - #{Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Outputs[Derived Column Output].Columns[insurance_covered_amount]} : 0</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">payment_status == "Paid" ? total_amount - insurance_covered_amount : 0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load To Fact Billing\Calculating Patient Paid Amount.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load To Fact Billing\Calculating Patient Paid Amount.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Calculating Patient Paid Amount.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\Calculating Patient Paid Amount.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Calculating Patient Paid Amount.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\Calculating Patient Paid Amount.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load To Fact Billing\From Billing Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="From Billing Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[DWH].[FactPharmacyStock]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT 
+    b.bill_id, 
+    b.patient_id, 
+    a.doctor_id, 
+    b.total_amount, 
+    b.payment_status, 
+    b.payment_date,
+    b.insurance_provider,
+    dd.department_id
+
+FROM 
+    Billing b
+
+LEFT JOIN 
+    Appointments a ON b.appointment_id = a.appointment_id
+
+LEFT JOIN 
+    Doctors d ON a.doctor_id = d.doctor_id
+
+LEFT JOIN 
+    Doctor_Department dd ON d.doctor_id = dd.doctor_id</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load To Fact Billing\From Billing Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[bill_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[bill_id]"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[bill_id]"
+                      name="bill_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[patient_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[patient_id]"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[patient_id]"
+                      name="patient_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[total_amount]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[total_amount]"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[total_amount]"
+                      name="total_amount"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[payment_status]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[payment_status]"
+                      length="20"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[payment_status]"
+                      name="payment_status"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[payment_date]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[payment_date]"
+                      length="10"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[payment_date]"
+                      name="payment_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[doctor_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[doctor_id]"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[doctor_id]"
+                      name="doctor_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[insurance_provider]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[insurance_provider]"
+                      length="100"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[insurance_provider]"
+                      name="insurance_provider"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[department_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[department_id]"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[department_id]"
+                      name="department_id"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[bill_id]"
+                      dataType="i4"
+                      name="bill_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[patient_id]"
+                      dataType="i4"
+                      name="patient_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[total_amount]"
+                      dataType="numeric"
+                      name="total_amount"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[payment_status]"
+                      dataType="wstr"
+                      length="20"
+                      name="payment_status" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[payment_date]"
+                      dataType="wstr"
+                      length="10"
+                      name="payment_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[doctor_id]"
+                      dataType="i4"
+                      name="doctor_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[insurance_provider]"
+                      dataType="wstr"
+                      length="100"
+                      name="insurance_provider" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[department_id]"
+                      dataType="i4"
+                      name="department_id" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[bill_id]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[bill_id]"
+                      name="bill_id" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[patient_id]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[patient_id]"
+                      name="patient_id" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[total_amount]"
+                      dataType="numeric"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[total_amount]"
+                      name="total_amount"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[payment_status]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[payment_status]"
+                      name="payment_status" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[payment_date]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[payment_date]"
+                      name="payment_date" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[doctor_id]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[doctor_id]"
+                      name="doctor_id" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[insurance_provider]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[insurance_provider]"
+                      name="insurance_provider" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[department_id]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[department_id]"
+                      name="department_id" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load To Fact Billing\Get Bill Key"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Get Bill Key"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [DWH].[D_Billing]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [DWH].[D_Billing]) [refTable]
+where [refTable].[bill_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="bill_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="patient_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="appointment_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="total_amount" dataType="DT_NUMERIC" length="0" precision="10" scale="2" codePage="0"/&gt;&lt;referenceColumn name="insurance_provider" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="payment_date" dataType="DT_WSTR" length="10" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="is_last" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="create_timestamp" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="update_timestamp" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[bill_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load To Fact Billing\Get Bill Key.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load To Fact Billing\Get Bill Key.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Get Bill Key.Inputs[Lookup Input].Columns[bill_id]"
+                      cachedDataType="i4"
+                      cachedName="bill_id"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[bill_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">bill_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load To Fact Billing\Get Bill Key.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load To Fact Billing\Get Bill Key.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Get Bill Key.Outputs[Lookup Match Output].Columns[bill_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load To Fact Billing\Get Bill Key.Outputs[Lookup Match Output].Columns[bill_id]"
+                      name="bill_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">bill_id</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load To Fact Billing\Get Bill Key.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load To Fact Billing\Get Bill Key.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load To Fact Billing\Get Bill Key.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load To Fact Billing\Get Bill Key.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Get Bill Key.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\Get Bill Key.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Get Bill Key.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\Get Bill Key.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load To Fact Billing\Get Date Key"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Get Date Key"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load To Fact Billing\Get Date Key.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Get Date Key.Inputs[Derived Column Input].Columns[payment_date]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="payment_date"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[payment_date]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load To Fact Billing\Get Date Key.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load To Fact Billing\Get Date Key.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Get Date Key.Outputs[Derived Column Output].Columns[date_key_1]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load To Fact Billing\Get Date Key.Outputs[Derived Column Output].Columns[date_key_1]"
+                      name="date_key_1"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I4)([REPLACE]([LEFT]((DT_WSTR,50)(DT_DBTIMESTAMP)#{Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[payment_date]},10),"-",""))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I4)(REPLACE(LEFT((DT_WSTR,50)(DT_DBTIMESTAMP)payment_date,10),"-",""))</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Get Date Key.Outputs[Derived Column Output].Columns[date_key_2]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load To Fact Billing\Get Date Key.Outputs[Derived Column Output].Columns[date_key_2]"
+                      name="date_key_2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I4)([REPLACE]([LEFT]((DT_WSTR,50)(DT_DBTIMESTAMP)#{Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[payment_date]},10),"-",""))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I4)(REPLACE(LEFT((DT_WSTR,50)(DT_DBTIMESTAMP)payment_date,10),"-",""))</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load To Fact Billing\Get Date Key.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load To Fact Billing\Get Date Key.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Get Date Key.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\Get Date Key.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Get Date Key.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\Get Date Key.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load To Fact Billing\Get Department Key"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Get Department Key"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [DWH].[D_Departments]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [DWH].[D_Departments]) [refTable]
+where [refTable].[department_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="department_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="department_name" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="location" dataType="DT_STR" length="100" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="is_last" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="create_timestamp" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="update_timestamp" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load To Fact Billing\45:invalid};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load To Fact Billing\Get Department Key.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load To Fact Billing\Get Department Key.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Get Department Key.Inputs[Lookup Input].Columns[department_id]"
+                      cachedDataType="i4"
+                      cachedName="department_id"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[department_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">department_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load To Fact Billing\Get Department Key.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load To Fact Billing\Get Department Key.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Get Department Key.Outputs[Lookup Match Output].Columns[department_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load To Fact Billing\Get Department Key.Outputs[Lookup Match Output].Columns[department_id]"
+                      name="department_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">department_id</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load To Fact Billing\Get Department Key.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load To Fact Billing\Get Department Key.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load To Fact Billing\Get Department Key.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load To Fact Billing\Get Department Key.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Get Department Key.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\Get Department Key.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Get Department Key.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\Get Department Key.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load To Fact Billing\Get Doctor Key"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Get Doctor Key"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [DWH].[D_Doctors]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [DWH].[D_Doctors]) [refTable]
+where [refTable].[doctor_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="doctor_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="first_name" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="last_name" dataType="DT_WSTR" length="50" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="specialty" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="contact_number" dataType="DT_WSTR" length="15" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="email" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="available_schedule" dataType="DT_NTEXT" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="create_timestamp" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="update_timestamp" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="is_last" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[doctor_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load To Fact Billing\Get Doctor Key.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH 1]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load To Fact Billing\Get Doctor Key.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Get Doctor Key.Inputs[Lookup Input].Columns[doctor_id]"
+                      cachedDataType="i4"
+                      cachedName="doctor_id"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[doctor_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">doctor_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load To Fact Billing\Get Doctor Key.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load To Fact Billing\Get Doctor Key.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Get Doctor Key.Outputs[Lookup Match Output].Columns[doctor_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load To Fact Billing\Get Doctor Key.Outputs[Lookup Match Output].Columns[doctor_id]"
+                      name="doctor_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">doctor_id</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load To Fact Billing\Get Doctor Key.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load To Fact Billing\Get Doctor Key.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load To Fact Billing\Get Doctor Key.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load To Fact Billing\Get Doctor Key.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Get Doctor Key.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\Get Doctor Key.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Get Doctor Key.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\Get Doctor Key.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load To Fact Billing\Load to Fact Billing"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Load to Fact Billing"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[DWH].[Fact_Billing]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load To Fact Billing\Load to Fact Billing.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].Columns[total_amount]"
+                      cachedDataType="numeric"
+                      cachedName="total_amount"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[total_amount]"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[total_amount]" />
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].Columns[create_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="create_timestamp"
+                      externalMetadataColumnId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      lineageId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Outputs[Derived Column Output].Columns[create_timestamp]" />
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].Columns[insurance_covered_amount]"
+                      cachedDataType="numeric"
+                      cachedName="insurance_covered_amount"
+                      cachedPrecision="13"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[insurance_covered_amount]"
+                      lineageId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Outputs[Derived Column Output].Columns[insurance_covered_amount]" />
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].Columns[department_id]"
+                      cachedDataType="i4"
+                      cachedName="department_id"
+                      externalMetadataColumnId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[department_id]"
+                      lineageId="Package\Load To Fact Billing\Get Department Key.Outputs[Lookup Match Output].Columns[department_id]" />
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].Columns[doctor_id]"
+                      cachedDataType="i4"
+                      cachedName="doctor_id"
+                      externalMetadataColumnId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[doctor_id]"
+                      lineageId="Package\Load To Fact Billing\Get Doctor Key.Outputs[Lookup Match Output].Columns[doctor_id]" />
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].Columns[bill_id]"
+                      cachedDataType="i4"
+                      cachedName="bill_id"
+                      externalMetadataColumnId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[bill_id]"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[bill_id]" />
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].Columns[patient_paid_amount]"
+                      cachedDataType="numeric"
+                      cachedName="patient_paid_amount"
+                      cachedPrecision="14"
+                      cachedScale="3"
+                      externalMetadataColumnId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[patient_payment_amount]"
+                      lineageId="Package\Load To Fact Billing\Calculating Patient Paid Amount.Outputs[Derived Column Output].Columns[patient_paid_amount]" />
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].Columns[patient_id]"
+                      cachedDataType="i4"
+                      cachedName="patient_id"
+                      externalMetadataColumnId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[patient_id]"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[patient_id]" />
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].Columns[insurance_provider]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="insurance_provider"
+                      externalMetadataColumnId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[insurance_provider]"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[insurance_provider]" />
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].Columns[payment_status]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="payment_status"
+                      externalMetadataColumnId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[payment_status]"
+                      lineageId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output].Columns[payment_status]" />
+                    <inputColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].Columns[date_key_1]"
+                      cachedDataType="i4"
+                      cachedName="date_key_1"
+                      externalMetadataColumnId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[payment_date]"
+                      lineageId="Package\Load To Fact Billing\Get Date Key.Outputs[Derived Column Output].Columns[date_key_1]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[fact_billing_id]"
+                      dataType="i4"
+                      name="fact_billing_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[bill_id]"
+                      dataType="i4"
+                      name="bill_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[patient_id]"
+                      dataType="i4"
+                      name="patient_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[doctor_id]"
+                      dataType="i4"
+                      name="doctor_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[department_id]"
+                      dataType="i4"
+                      name="department_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[payment_date]"
+                      dataType="wstr"
+                      length="10"
+                      name="payment_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[total_amount]"
+                      dataType="numeric"
+                      name="total_amount"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[insurance_covered_amount]"
+                      dataType="numeric"
+                      name="insurance_covered_amount"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[patient_payment_amount]"
+                      dataType="numeric"
+                      name="patient_payment_amount"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      name="create_timestamp" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[insurance_provider]"
+                      dataType="wstr"
+                      length="100"
+                      name="insurance_provider" />
+                    <externalMetadataColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input].ExternalColumns[payment_status]"
+                      dataType="wstr"
+                      length="20"
+                      name="payment_status" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load To Fact Billing\Load to Fact Billing.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\Load to Fact Billing.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load To Fact Billing\Load to Fact Billing.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load To Fact Billing\Load to Fact Billing.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load To Fact Billing.Paths[Derived Column Output]"
+              endId="Package\Load To Fact Billing\Get Bill Key.Inputs[Lookup Input]"
+              name="Derived Column Output"
+              startId="Package\Load To Fact Billing\Get Date Key.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load To Fact Billing.Paths[Derived Column Output1]"
+              endId="Package\Load To Fact Billing\Calculating Patient Paid Amount.Inputs[Derived Column Input]"
+              name="Derived Column Output"
+              startId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load To Fact Billing.Paths[Derived Column Output2]"
+              endId="Package\Load To Fact Billing\Load to Fact Billing.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load To Fact Billing\Calculating Patient Paid Amount.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load To Fact Billing.Paths[Lookup Match Output]"
+              endId="Package\Load To Fact Billing\Get Doctor Key.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load To Fact Billing\Get Bill Key.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load To Fact Billing.Paths[Lookup Match Output1]"
+              endId="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\Load To Fact Billing\Get Department Key.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load To Fact Billing.Paths[Lookup Match Output2]"
+              endId="Package\Load To Fact Billing\Get Department Key.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load To Fact Billing\Get Doctor Key.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load To Fact Billing.Paths[OLE DB Source Output]"
+              endId="Package\Load To Fact Billing\Get Date Key.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load To Fact Billing\From Billing Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="176,42"
+          Id="Package\Load To Fact Billing"
+          TopLeft="279,111" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load To Fact Billing">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="154,42"
+          Id="Package\Load To Fact Billing\Get Doctor Key"
+          TopLeft="287,198" />
+        <NodeLayout
+          Size="237,42"
+          Id="Package\Load To Fact Billing\Calculating Patient Paid Amount"
+          TopLeft="79,385" />
+        <NodeLayout
+          Size="179,42"
+          Id="Package\Load To Fact Billing\Get Department Key"
+          TopLeft="75,260" />
+        <NodeLayout
+          Size="175,42"
+          Id="Package\Load To Fact Billing\From Billing Source"
+          TopLeft="272,18" />
+        <NodeLayout
+          Size="136,42"
+          Id="Package\Load To Fact Billing\Get Bill Key"
+          TopLeft="294,128" />
+        <NodeLayout
+          Size="145,42"
+          Id="Package\Load To Fact Billing\Get Date Key"
+          TopLeft="281,74" />
+        <NodeLayout
+          Size="453,42"
+          Id="Package\Load To Fact Billing\Calculating Insurance Coverage Amount and Calculating Create Time Stamp"
+          TopLeft="261,310" />
+        <NodeLayout
+          Size="172,42"
+          Id="Package\Load To Fact Billing\Load to Fact Billing"
+          TopLeft="388,388" />
+        <EdgeLayout
+          Id="Package\Load To Fact Billing.Paths[OLE DB Source Output]"
+          TopLeft="447,39">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-21,56"
+              Start="0,0"
+              End="-13.5,56">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="18.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="18.5,0"
+                    Point2="22.5,0"
+                    Point3="22.5,4" />
+                  <mssgle:LineSegment
+                    End="22.5,52" />
+                  <mssgle:CubicBezierSegment
+                    Point1="22.5,52"
+                    Point2="22.5,56"
+                    Point3="18.5,56" />
+                  <mssgle:LineSegment
+                    End="-13.5,56" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load To Fact Billing.Paths[Lookup Match Output2]"
+          TopLeft="287,219">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-33,56.3333333333333"
+              Start="0,0"
+              End="-25.5,56.3333333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-15.0733944954129,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-15.0733944954129,0"
+                    Point2="-19.0733944954129,0"
+                    Point3="-19.0733944954129,4" />
+                  <mssgle:LineSegment
+                    End="-19.0733944954129,52.3333333333333" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-19.0733944954129,52.3333333333333"
+                    Point2="-19.0733944954129,56.3333333333333"
+                    Point3="-23.0733944954129,56.3333333333333" />
+                  <mssgle:LineSegment
+                    End="-25.5,56.3333333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-67.2647812141629,-17.609375,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load To Fact Billing.Paths[Lookup Match Output1]"
+          TopLeft="254,286.666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="233.5,23.3333333333333"
+              Start="0,0"
+              End="233.5,15.8333333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="229.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="229.5,0"
+                    Point2="233.5,0"
+                    Point3="233.5,4" />
+                  <mssgle:LineSegment
+                    End="233.5,15.8333333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="185.30861328125,-17.609375,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load To Fact Billing.Paths[Lookup Match Output]"
+          TopLeft="363,170">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,28"
+              Start="0,0"
+              End="0,20.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,4.4453125,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load To Fact Billing.Paths[Derived Column Output2]"
+          TopLeft="316,407.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="72,0"
+              Start="0,0"
+              End="64.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="64.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load To Fact Billing.Paths[Derived Column Output1]"
+          TopLeft="487.5,352">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-290,33"
+              Start="0,0"
+              End="-290,25.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.5"
+                    Point2="0,16.5"
+                    Point3="-4,16.5" />
+                  <mssgle:LineSegment
+                    End="-286,16.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-286,16.5"
+                    Point2="-290,16.5"
+                    Point3="-290,20.5" />
+                  <mssgle:LineSegment
+                    End="-290,25.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load To Fact Billing.Paths[Derived Column Output]"
+          TopLeft="281,95">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="13,54"
+              Start="0,0"
+              End="5.5,54">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-18.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-18.5,0"
+                    Point2="-22.5,0"
+                    Point3="-22.5,4" />
+                  <mssgle:LineSegment
+                    End="-22.5,50" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-22.5,50"
+                    Point2="-22.5,54"
+                    Point3="-18.5,54" />
+                  <mssgle:LineSegment
+                    End="5.5,54" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load To Fact Billing\Get Doctor Key">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[DWH].[D_Doctors]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load To Fact Billing\From Billing Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load To Fact Billing\Get Bill Key">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[DWH].[D_Billing]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load To Fact Billing\Load to Fact Billing">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

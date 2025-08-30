@@ -1,0 +1,3277 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/4/2025 7:13:14 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-BBK76R8"
+  DTS:CreatorName="DESKTOP-BBK76R8\ma902"
+  DTS:DTSID="{18CC29F9-7E16-43E5-AB31-0C923163D91D}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="33"
+  DTS:VersionGUID="{2F89607E-423A-4887-A3E0-A5CFD2D90352}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{66AD0487-5C89-4D01-8907-6376F4368234}"
+      DTS:ObjectName="DESKTOP-BBK76R8.HMS_DWH">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-BBK76R8;Initial Catalog=HMS_DWH;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{66AD0487-5C89-4D01-8907-6376F4368234}DESKTOP-BBK76R8.HMS_DWH;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{D44CB836-2ED2-4C31-8BFF-1B79D342589B}"
+      DTS:ObjectName="DESKTOP-BBK76R8.HospitalManagementSystem">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-BBK76R8;Initial Catalog=HospitalManagementSystem;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{D44CB836-2ED2-4C31-8BFF-1B79D342589B}DESKTOP-BBK76R8.HospitalManagementSystem;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7829A622-36DA-418A-AC91-A4FB63B98B70}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="last_extract_date">
+      <DTS:VariableValue
+        DTS:DataType="7">1/1/1950 2:37:00 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DB9A0718-B913-4BC2-891C-DAA5038E6DBF}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;select * from Appointments where created_at &gt; '&quot; + (DT_WSTR,50)@[User::last_extract_date] + &quot;';&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="sql_statement">
+      <DTS:VariableValue
+        DTS:DataType="8">select * from Appointments where created_at &gt; '1/1/1950 2:37:00 AM';</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Get Last Extract Data"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{a5c49e3e-fce2-4762-836a-a0fb1d6390e7}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get Last Extract Data"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{66AD0487-5C89-4D01-8907-6376F4368234}"
+          SQLTask:SqlStatementSource="SELECT last_extract_date FROM STG.Conf_Table WHERE table_name = 'Appointments'"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::last_extract_date" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load Dim Appointments"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{63bb415c-30bd-4b2e-99c0-fd4477739581}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Dim Appointments"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Calculating Create Time Stamp and Update is_last to 1"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[create_timestamp]"
+                      name="create_timestamp"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[is_last]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[is_last]"
+                      name="is_last"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">1</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">1</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Appointments\Calculating UpdateTime Stamp"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Calculating UpdateTime Stamp"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Dim Appointments\Calculating UpdateTime Stamp.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Appointments\Calculating UpdateTime Stamp.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load Dim Appointments\Calculating UpdateTime Stamp.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Calculating UpdateTime Stamp.Outputs[Derived Column Output].Columns[update_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load Dim Appointments\Calculating UpdateTime Stamp.Outputs[Derived Column Output].Columns[update_timestamp]"
+                      name="update_timestamp"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Appointments\Calculating UpdateTime Stamp.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load Dim Appointments\Calculating UpdateTime Stamp.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Calculating UpdateTime Stamp.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Calculating UpdateTime Stamp.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Calculating UpdateTime Stamp.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Calculating UpdateTime Stamp.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Appointments\Check for Existing Records"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Check for Existing Records"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [DWH].[D_Appointments]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [DWH].[D_Appointments]) [refTable]
+where [refTable].[appointment_id] = ? and [refTable].[appointment_time] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="appointment_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="patient_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="doctor_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="appointment_date" dataType="DT_WSTR" length="10" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="appointment_time" dataType="DT_WSTR" length="16" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="purpose" dataType="DT_WSTR" length="255" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="status" dataType="DT_WSTR" length="20" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="is_last" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="create_timestamp" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="update_timestamp" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_id]};#{Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_time]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dim Appointments\Check for Existing Records.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Dim Appointments\Check for Existing Records.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Check for Existing Records.Inputs[Lookup Input].Columns[appointment_id]"
+                      cachedDataType="i4"
+                      cachedName="appointment_id"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">appointment_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Check for Existing Records.Inputs[Lookup Input].Columns[appointment_time]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="appointment_time"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_time]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">appointment_time</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load Dim Appointments\Check for Existing Records.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output].Columns[lk_appointment_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output].Columns[lk_appointment_id]"
+                      name="lk_appointment_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">appointment_id</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output].Columns[lk_appointment_time]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copy Column"
+                      length="16"
+                      lineageId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output].Columns[lk_appointment_time]"
+                      name="lk_appointment_time"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">appointment_time</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output].Columns[lk_is_last]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output].Columns[lk_is_last]"
+                      name="lk_is_last"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">is_last</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output].Columns[lk_status]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Copy Column"
+                      length="20"
+                      lineageId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output].Columns[lk_status]"
+                      name="lk_status"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">status</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output].Columns[update_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output].Columns[update_timestamp]"
+                      name="update_timestamp"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">update_timestamp</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load Dim Appointments\Check for Existing Records.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load Dim Appointments\Check for Existing Records.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Appointments\Check for Record Change"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Check for Record Change"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Dim Appointments\Check for Record Change.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Check for Record Change.Inputs[Conditional Split Input].Columns[appointment_time]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="appointment_time"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_time]" />
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Check for Record Change.Inputs[Conditional Split Input].Columns[status]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="status"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[status]" />
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Check for Record Change.Inputs[Conditional Split Input].Columns[lk_appointment_time]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="lk_appointment_time"
+                      lineageId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output].Columns[lk_appointment_time]" />
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Check for Record Change.Inputs[Conditional Split Input].Columns[lk_status]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="lk_status"
+                      lineageId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output].Columns[lk_status]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Appointments\Check for Record Change.Outputs[Changed]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Changed"
+                  synchronousInputId="Package\Load Dim Appointments\Check for Record Change.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">[ISNULL](#{Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output].Columns[lk_status]}) || [TRIM](#{Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[status]}) != [TRIM](#{Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output].Columns[lk_status]}) || [ISNULL](#{Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output].Columns[lk_appointment_time]}) || #{Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_time]} != #{Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output].Columns[lk_appointment_time]}</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">ISNULL(lk_status) || TRIM(status) != TRIM(lk_status) || ISNULL(lk_appointment_time) || appointment_time != lk_appointment_time</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Appointments\Check for Record Change.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\Load Dim Appointments\Check for Record Change.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Appointments\Check for Record Change.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Load Dim Appointments\Check for Record Change.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Check for Record Change.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Check for Record Change.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Check for Record Change.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Check for Record Change.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Appointments\Load From STG_Appointments"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Load From STG_Appointments"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[STG].[Appointments]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dim Appointments\Load From STG_Appointments.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[appointment_id]"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_id]"
+                      name="appointment_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[patient_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[patient_id]"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[patient_id]"
+                      name="patient_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[doctor_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[doctor_id]"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[doctor_id]"
+                      name="doctor_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_date]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[appointment_date]"
+                      length="10"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_date]"
+                      name="appointment_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_time]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[appointment_time]"
+                      length="16"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_time]"
+                      name="appointment_time"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[purpose]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[purpose]"
+                      length="255"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[purpose]"
+                      name="purpose"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[status]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[status]"
+                      length="20"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[status]"
+                      name="status"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[created_at]"
+                      name="created_at"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[create_timestamp]"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[create_timestamp]"
+                      name="create_timestamp"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[appointment_id]"
+                      dataType="i4"
+                      name="appointment_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[patient_id]"
+                      dataType="i4"
+                      name="patient_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[doctor_id]"
+                      dataType="i4"
+                      name="doctor_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[appointment_date]"
+                      dataType="wstr"
+                      length="10"
+                      name="appointment_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[appointment_time]"
+                      dataType="wstr"
+                      length="16"
+                      name="appointment_time" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[purpose]"
+                      dataType="wstr"
+                      length="255"
+                      name="purpose" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[status]"
+                      dataType="wstr"
+                      length="20"
+                      name="status" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp"
+                      name="created_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].ExternalColumns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      name="create_timestamp" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[appointment_id]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[appointment_id]"
+                      name="appointment_id" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[patient_id]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[patient_id]"
+                      name="patient_id" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[doctor_id]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[doctor_id]"
+                      name="doctor_id" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[appointment_date]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[appointment_date]"
+                      name="appointment_date" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[appointment_time]"
+                      dataType="wstr"
+                      length="16"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[appointment_time]"
+                      name="appointment_time" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[purpose]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[purpose]"
+                      name="purpose" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[status]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[status]"
+                      name="status" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      name="created_at" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[create_timestamp]"
+                      name="create_timestamp" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Appointments\Load to Dim Appointments"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Load to Dim Appointments"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[DWH].[D_Appointments]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dim Appointments\Load to Dim Appointments.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].Columns[patient_id]"
+                      cachedDataType="i4"
+                      cachedName="patient_id"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[patient_id]"
+                      lineageId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[patient_id]" />
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].Columns[doctor_id]"
+                      cachedDataType="i4"
+                      cachedName="doctor_id"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[doctor_id]"
+                      lineageId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[doctor_id]" />
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].Columns[appointment_date]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="appointment_date"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[appointment_date]"
+                      lineageId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[appointment_date]" />
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].Columns[appointment_time]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="appointment_time"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[appointment_time]"
+                      lineageId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[appointment_time]" />
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].Columns[purpose]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="purpose"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[purpose]"
+                      lineageId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[purpose]" />
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].Columns[status]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="status"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[status]"
+                      lineageId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[status]" />
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].Columns[is_last]"
+                      cachedDataType="i4"
+                      cachedName="is_last"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[is_last]"
+                      lineageId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[is_last]" />
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].Columns[create_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="create_timestamp"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      lineageId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[create_timestamp]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[appointment_id]"
+                      dataType="i4"
+                      name="appointment_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[patient_id]"
+                      dataType="i4"
+                      name="patient_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[doctor_id]"
+                      dataType="i4"
+                      name="doctor_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[appointment_date]"
+                      dataType="wstr"
+                      length="10"
+                      name="appointment_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[appointment_time]"
+                      dataType="wstr"
+                      length="16"
+                      name="appointment_time" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[purpose]"
+                      dataType="wstr"
+                      length="255"
+                      name="purpose" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[status]"
+                      dataType="wstr"
+                      length="20"
+                      name="status" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[is_last]"
+                      dataType="bool"
+                      name="is_last" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      name="create_timestamp" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input].ExternalColumns[update_timestamp]"
+                      dataType="dbTimeStamp"
+                      name="update_timestamp" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Appointments\Load to Dim Appointments.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Load to Dim Appointments.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Load to Dim Appointments.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Load to Dim Appointments.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Appointments\Union All"
+              componentClassID="Microsoft.UnionAll"
+              contactInfo="Union All;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combines rows from multiple data flows without sorting. For example, add rows back to a data flow after correction of errors. If sorting is important, we recommend using the Merge transformation."
+              name="Union All"
+              version="1">
+              <inputs>
+                <input
+                  refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 1]"
+                  name="Union All Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 1].Columns[appointment_id]"
+                      cachedDataType="i4"
+                      cachedName="appointment_id"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[appointment_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 1].Columns[patient_id]"
+                      cachedDataType="i4"
+                      cachedName="patient_id"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[patient_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[patient_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 1].Columns[doctor_id]"
+                      cachedDataType="i4"
+                      cachedName="doctor_id"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[doctor_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[doctor_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 1].Columns[appointment_date]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="appointment_date"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_date]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[appointment_date]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 1].Columns[appointment_time]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="appointment_time"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_time]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[appointment_time]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 1].Columns[purpose]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="purpose"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[purpose]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[purpose]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 1].Columns[status]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="status"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[status]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[status]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 1].Columns[created_at]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="created_at"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[created_at]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[created_at]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 1].Columns[create_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="create_timestamp"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[create_timestamp]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[create_timestamp]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 2]"
+                  hasSideEffects="true"
+                  name="Union All Input 2">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 2].Columns[appointment_id]"
+                      cachedDataType="i4"
+                      cachedName="appointment_id"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[appointment_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 2].Columns[patient_id]"
+                      cachedDataType="i4"
+                      cachedName="patient_id"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[patient_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[patient_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 2].Columns[doctor_id]"
+                      cachedDataType="i4"
+                      cachedName="doctor_id"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[doctor_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[doctor_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 2].Columns[appointment_date]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="appointment_date"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_date]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[appointment_date]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 2].Columns[appointment_time]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="appointment_time"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[appointment_time]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[appointment_time]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 2].Columns[purpose]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="purpose"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[purpose]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[purpose]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 2].Columns[status]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="status"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[status]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[status]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 2].Columns[created_at]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="created_at"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[created_at]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[created_at]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 2].Columns[create_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="create_timestamp"
+                      lineageId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output].Columns[create_timestamp]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[create_timestamp]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 3]"
+                  dangling="true"
+                  hasSideEffects="true"
+                  name="Union All Input 3">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1]"
+                  name="Union All Output 1">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[appointment_id]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[appointment_id]"
+                      name="appointment_id" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[patient_id]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[patient_id]"
+                      name="patient_id" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[doctor_id]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[doctor_id]"
+                      name="doctor_id" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[appointment_date]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[appointment_date]"
+                      name="appointment_date" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[appointment_time]"
+                      dataType="wstr"
+                      length="16"
+                      lineageId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[appointment_time]"
+                      name="appointment_time" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[purpose]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[purpose]"
+                      name="purpose" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[status]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[status]"
+                      name="status" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[created_at]"
+                      name="created_at" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1].Columns[create_timestamp]"
+                      name="create_timestamp" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Appointments\Update Destination With Changes"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="Update Destination With Changes"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">Update DWH.D_Appointments SET is_last = 0, update_timestamp =?  WHERE appointment_id = ?  </property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dim Appointments\Update Destination With Changes.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Dim Appointments\Update Destination With Changes.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Update Destination With Changes.Inputs[OLE DB Command Input].Columns[update_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="update_timestamp"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Update Destination With Changes.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Load Dim Appointments\Calculating UpdateTime Stamp.Outputs[Derived Column Output].Columns[update_timestamp]" />
+                    <inputColumn
+                      refId="Package\Load Dim Appointments\Update Destination With Changes.Inputs[OLE DB Command Input].Columns[lk_appointment_id]"
+                      cachedDataType="i4"
+                      cachedName="lk_appointment_id"
+                      externalMetadataColumnId="Package\Load Dim Appointments\Update Destination With Changes.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      lineageId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output].Columns[lk_appointment_id]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Update Destination With Changes.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="dbTimeStamp"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">17</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Appointments\Update Destination With Changes.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                      dataType="i4"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">17</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Appointments\Update Destination With Changes.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Load Dim Appointments\Update Destination With Changes.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Appointments\Update Destination With Changes.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Load Dim Appointments\Update Destination With Changes.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Update Destination With Changes.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Update Destination With Changes.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Appointments\Update Destination With Changes.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Appointments\Update Destination With Changes.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Dim Appointments.Paths[check_If_changed]"
+              endId="Package\Load Dim Appointments\Calculating UpdateTime Stamp.Inputs[Derived Column Input]"
+              name="check_If_changed"
+              startId="Package\Load Dim Appointments\Check for Record Change.Outputs[Changed]" />
+            <path
+              refId="Package\Load Dim Appointments.Paths[Derived Column Output]"
+              endId="Package\Load Dim Appointments\Load to Dim Appointments.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Dim Appointments.Paths[Derived Column Output1]"
+              endId="Package\Load Dim Appointments\Update Destination With Changes.Inputs[OLE DB Command Input]"
+              name="Derived Column Output"
+              startId="Package\Load Dim Appointments\Calculating UpdateTime Stamp.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Dim Appointments.Paths[Lookup Match Output]"
+              endId="Package\Load Dim Appointments\Check for Record Change.Inputs[Conditional Split Input]"
+              name="Lookup Match Output"
+              startId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load Dim Appointments.Paths[Lookup No Match Output]"
+              endId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 1]"
+              name="Lookup No Match Output"
+              startId="Package\Load Dim Appointments\Check for Existing Records.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\Load Dim Appointments.Paths[OLE DB Command Output]"
+              endId="Package\Load Dim Appointments\Union All.Inputs[Union All Input 2]"
+              name="OLE DB Command Output"
+              startId="Package\Load Dim Appointments\Update Destination With Changes.Outputs[OLE DB Command Output]" />
+            <path
+              refId="Package\Load Dim Appointments.Paths[OLE DB Source Output]"
+              endId="Package\Load Dim Appointments\Check for Existing Records.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load Dim Appointments\Load From STG_Appointments.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Load Dim Appointments.Paths[Union All Output 1]"
+              endId="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1.Inputs[Derived Column Input]"
+              name="Union All Output 1"
+              startId="Package\Load Dim Appointments\Union All.Outputs[Union All Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load STG_Appointment"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{68aaddb2-4ba2-4df2-a2f8-69161d13d892}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load STG_Appointment"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Calculating Create Time Stamp and Update is_last to 1"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[create_timestamp]"
+                      name="create_timestamp"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[is_last]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[is_last]"
+                      name="is_last"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">1</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">1</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load STG_Appointment\Check for Existing Records"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Check for Existing Records"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Appointments]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Appointments]) [refTable]
+where [refTable].[appointment_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="appointment_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="patient_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="doctor_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="appointment_date" dataType="DT_WSTR" length="10" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="appointment_time" dataType="DT_WSTR" length="16" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="purpose" dataType="DT_WSTR" length="255" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="status" dataType="DT_WSTR" length="20" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="created_at" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[appointment_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load STG_Appointment\Check for Existing Records.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load STG_Appointment\Check for Existing Records.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load STG_Appointment\Check for Existing Records.Inputs[Lookup Input].Columns[appointment_id]"
+                      cachedDataType="i4"
+                      cachedName="appointment_id"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[appointment_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">appointment_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load STG_Appointment\Check for Existing Records.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load STG_Appointment\Check for Existing Records.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load STG_Appointment\Check for Existing Records.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load STG_Appointment\Check for Existing Records.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load STG_Appointment\Check for Existing Records.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load STG_Appointment\Check for Existing Records.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Appointment\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Appointment\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load STG_Appointment\Get Patient ID From Source"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Get Patient ID From Source"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Appointments]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Appointments]) [refTable]
+where [refTable].[patient_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="appointment_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="patient_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="doctor_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="appointment_date" dataType="DT_WSTR" length="10" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="appointment_time" dataType="DT_WSTR" length="16" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="purpose" dataType="DT_WSTR" length="255" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="status" dataType="DT_WSTR" length="20" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="created_at" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[patient_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load STG_Appointment\Get Patient ID From Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load STG_Appointment\Get Patient ID From Source.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load STG_Appointment\Get Patient ID From Source.Inputs[Lookup Input].Columns[patient_id]"
+                      cachedDataType="i4"
+                      cachedName="patient_id"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[patient_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">patient_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load STG_Appointment\Get Patient ID From Source.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load STG_Appointment\Get Patient ID From Source.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Get Patient ID From Source.Outputs[Lookup Match Output].Columns[patient_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load STG_Appointment\Get Patient ID From Source.Outputs[Lookup Match Output].Columns[patient_id]"
+                      name="patient_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">patient_id</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load STG_Appointment\Get Patient ID From Source.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load STG_Appointment\Get Patient ID From Source.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load STG_Appointment\Get Patient ID From Source.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load STG_Appointment\Get Patient ID From Source.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Get Patient ID From Source.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Appointment\Get Patient ID From Source.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Get Patient ID From Source.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Appointment\Get Patient ID From Source.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load STG_Appointment\Load From Appointments Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Load From Appointments Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[Appointments]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable">User::sql_statement</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load STG_Appointment\Load From Appointments Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[appointment_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].ExternalColumns[appointment_id]"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[appointment_id]"
+                      name="appointment_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[patient_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].ExternalColumns[patient_id]"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[patient_id]"
+                      name="patient_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[doctor_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].ExternalColumns[doctor_id]"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[doctor_id]"
+                      name="doctor_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[appointment_date]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].ExternalColumns[appointment_date]"
+                      length="10"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[appointment_date]"
+                      name="appointment_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[appointment_time]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].ExternalColumns[appointment_time]"
+                      length="16"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[appointment_time]"
+                      name="appointment_time"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[purpose]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].ExternalColumns[purpose]"
+                      length="255"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[purpose]"
+                      name="purpose"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[status]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].ExternalColumns[status]"
+                      length="20"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[status]"
+                      name="status"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[created_at]"
+                      name="created_at"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].ExternalColumns[appointment_id]"
+                      dataType="i4"
+                      name="appointment_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].ExternalColumns[patient_id]"
+                      dataType="i4"
+                      name="patient_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].ExternalColumns[doctor_id]"
+                      dataType="i4"
+                      name="doctor_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].ExternalColumns[appointment_date]"
+                      dataType="wstr"
+                      length="10"
+                      name="appointment_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].ExternalColumns[appointment_time]"
+                      dataType="wstr"
+                      length="16"
+                      name="appointment_time" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].ExternalColumns[purpose]"
+                      dataType="wstr"
+                      length="255"
+                      name="purpose" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].ExternalColumns[status]"
+                      dataType="wstr"
+                      length="20"
+                      name="status" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp"
+                      name="created_at" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[appointment_id]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[appointment_id]"
+                      name="appointment_id" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[patient_id]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[patient_id]"
+                      name="patient_id" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[doctor_id]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[doctor_id]"
+                      name="doctor_id" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[appointment_date]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[appointment_date]"
+                      name="appointment_date" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[appointment_time]"
+                      dataType="wstr"
+                      length="16"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[appointment_time]"
+                      name="appointment_time" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[purpose]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[purpose]"
+                      name="purpose" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[status]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[status]"
+                      name="status" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      name="created_at" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load STG_Appointment\Loaf to STG_Appointments"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Loaf to STG_Appointments"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[STG].[Appointments]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].Columns[appointment_id]"
+                      cachedDataType="i4"
+                      cachedName="appointment_id"
+                      externalMetadataColumnId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[appointment_id]"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[appointment_id]" />
+                    <inputColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].Columns[patient_id]"
+                      cachedDataType="i4"
+                      cachedName="patient_id"
+                      externalMetadataColumnId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[patient_id]"
+                      lineageId="Package\Load STG_Appointment\Get Patient ID From Source.Outputs[Lookup Match Output].Columns[patient_id]" />
+                    <inputColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].Columns[doctor_id]"
+                      cachedDataType="i4"
+                      cachedName="doctor_id"
+                      externalMetadataColumnId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[doctor_id]"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[doctor_id]" />
+                    <inputColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].Columns[appointment_date]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="appointment_date"
+                      externalMetadataColumnId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[appointment_date]"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[appointment_date]" />
+                    <inputColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].Columns[appointment_time]"
+                      cachedDataType="wstr"
+                      cachedLength="16"
+                      cachedName="appointment_time"
+                      externalMetadataColumnId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[appointment_time]"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[appointment_time]" />
+                    <inputColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].Columns[purpose]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="purpose"
+                      externalMetadataColumnId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[purpose]"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[purpose]" />
+                    <inputColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].Columns[status]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="status"
+                      externalMetadataColumnId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[status]"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[status]" />
+                    <inputColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].Columns[created_at]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="created_at"
+                      externalMetadataColumnId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[created_at]"
+                      lineageId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output].Columns[created_at]" />
+                    <inputColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].Columns[create_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="create_timestamp"
+                      externalMetadataColumnId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      lineageId="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[create_timestamp]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[appointment_id]"
+                      dataType="i4"
+                      name="appointment_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[patient_id]"
+                      dataType="i4"
+                      name="patient_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[doctor_id]"
+                      dataType="i4"
+                      name="doctor_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[appointment_date]"
+                      dataType="wstr"
+                      length="10"
+                      name="appointment_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[appointment_time]"
+                      dataType="wstr"
+                      length="16"
+                      name="appointment_time" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[purpose]"
+                      dataType="wstr"
+                      length="255"
+                      name="purpose" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[status]"
+                      dataType="wstr"
+                      length="20"
+                      name="status" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp"
+                      name="created_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      name="create_timestamp" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Appointment\Loaf to STG_Appointments.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load STG_Appointment\Loaf to STG_Appointments.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Appointment\Loaf to STG_Appointments.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load STG_Appointment.Paths[Derived Column Output]"
+              endId="Package\Load STG_Appointment\Loaf to STG_Appointments.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load STG_Appointment.Paths[Lookup Match Output]"
+              endId="Package\Load STG_Appointment\Get Patient ID From Source.Inputs[Lookup Input]"
+              name="Lookup Match Output"
+              startId="Package\Load STG_Appointment\Check for Existing Records.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load STG_Appointment.Paths[Lookup Match Output1]"
+              endId="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\Load STG_Appointment\Get Patient ID From Source.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load STG_Appointment.Paths[OLE DB Source Output]"
+              endId="Package\Load STG_Appointment\Check for Existing Records.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load STG_Appointment\Load From Appointments Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate STG Table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{5816b005-e41d-443e-ba26-a5867b298ac2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate STG Table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{66AD0487-5C89-4D01-8907-6376F4368234}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE STG.Appointments;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update Conf Table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{b38683e2-95d1-4e7e-8412-3d6696b80b11}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update Conf Table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{66AD0487-5C89-4D01-8907-6376F4368234}"
+          SQLTask:SqlStatementSource="UPDATE STG.Conf_Table&#xA; SET  last_extract_date = ISNULL&#xA; ((SELECT MAX(created_at) AS Expr1&#xA;  FROM   STG.Appointments), last_extract_date)&#xA;WHERE  (table_name = 'Appointments')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update is_last Column"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{a870f3a0-5012-4ddf-9184-869f8ebaeaed}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update is_last Column"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{66AD0487-5C89-4D01-8907-6376F4368234}"
+          SQLTask:SqlStatementSource="UPDATE DWH.D_Appointments SET is_last = 0  WHERE is_last = 1;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{14cb8df4-b894-48ac-90e0-322e6ddb2894}"
+      DTS:From="Package\Get Last Extract Data"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load STG_Appointment" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{7cb71597-cb20-4a64-983c-694b10f37df8}"
+      DTS:From="Package\Truncate STG Table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Get Last Extract Data" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{47610a69-8e75-4b04-9494-06891b533284}"
+      DTS:From="Package\Load STG_Appointment"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Update Conf Table" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{01755348-7d3b-484d-8cde-aeb0c87d5e78}"
+      DTS:From="Package\Update Conf Table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Update is_last Column" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{0f052e27-82b6-470d-b7ba-3dc27ad9b136}"
+      DTS:From="Package\Update is_last Column"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Load Dim Appointments" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="184,42"
+          Id="Package\Get Last Extract Data"
+          TopLeft="258,102" />
+        <NodeLayout
+          Size="196,42"
+          Id="Package\Load Dim Appointments"
+          TopLeft="258,395" />
+        <NodeLayout
+          Size="197,42"
+          Id="Package\Load STG_Appointment"
+          TopLeft="254,174" />
+        <NodeLayout
+          Size="178,42"
+          Id="Package\Truncate STG Table"
+          TopLeft="260,23" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Update Conf Table"
+          TopLeft="264,241" />
+        <NodeLayout
+          Size="190,42"
+          Id="Package\Update is_last Column"
+          TopLeft="263,321" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="351.25,144">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30"
+              Start="0,0"
+              End="0,22.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="349.5,65">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37"
+              Start="0,0"
+              End="0,29.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="351,216">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,25"
+              Start="0,0"
+              End="0,17.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="349.5,283">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.5,38"
+              Start="0,0"
+              End="8.5,30.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15"
+                    Point2="0,19"
+                    Point3="4,19" />
+                  <mssgle:LineSegment
+                    End="4.5,19" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.5,19"
+                    Point2="8.5,19"
+                    Point3="8.5,23" />
+                  <mssgle:LineSegment
+                    End="8.5,30.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="357,363">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32"
+              Start="0,0"
+              End="0,24.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load Dim Appointments">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="123,42"
+          Id="Package\Load Dim Appointments\Union All"
+          TopLeft="177.5,238.5" />
+        <NodeLayout
+          Size="231,42"
+          Id="Package\Load Dim Appointments\Calculating UpdateTime Stamp"
+          TopLeft="441.5,248.5" />
+        <NodeLayout
+          Size="244,42"
+          Id="Package\Load Dim Appointments\Update Destination With Changes"
+          TopLeft="427.5,324.5" />
+        <NodeLayout
+          Size="231,42"
+          Id="Package\Load Dim Appointments\Load From STG_Appointments"
+          TopLeft="239.5,21.5" />
+        <NodeLayout
+          Size="206,42"
+          Id="Package\Load Dim Appointments\Check for Record Change"
+          TopLeft="389.5,167.5" />
+        <NodeLayout
+          Size="208,42"
+          Id="Package\Load Dim Appointments\Load to Dim Appointments"
+          TopLeft="155.5,403.5" />
+        <NodeLayout
+          Size="211,42"
+          Id="Package\Load Dim Appointments\Check for Existing Records"
+          TopLeft="243.5,86.5" />
+        <NodeLayout
+          Size="347,42"
+          Id="Package\Load Dim Appointments\Calculating Create Time Stamp and Update is_last to 1"
+          TopLeft="60.5,333.5" />
+        <EdgeLayout
+          Id="Package\Load Dim Appointments.Paths[Lookup Match Output]"
+          TopLeft="382.833333333333,128.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="109.666666666667,39"
+              Start="0,0"
+              End="109.666666666667,31.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.7761053621825" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.7761053621825"
+                    Point2="0,15.7761053621825"
+                    Point3="4,15.7761053621825" />
+                  <mssgle:LineSegment
+                    End="105.666666666667,15.7761053621825" />
+                  <mssgle:CubicBezierSegment
+                    Point1="105.666666666667,15.7761053621825"
+                    Point2="109.666666666667,15.7761053621825"
+                    Point3="109.666666666667,19.7761053621825" />
+                  <mssgle:LineSegment
+                    End="109.666666666667,31.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="6.64194661458334,20.7761053621825,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Appointments.Paths[Derived Column Output1]"
+          TopLeft="557,290.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="31.8333333333333,34"
+              Start="0,0"
+              End="31.8333333333333,26.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.2671009771987" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.2671009771987"
+                    Point2="0,20.2671009771987"
+                    Point3="4,20.2671009771987" />
+                  <mssgle:LineSegment
+                    End="27.8333333333333,20.2671009771987" />
+                  <mssgle:CubicBezierSegment
+                    Point1="27.8333333333333,20.2671009771987"
+                    Point2="31.8333333333333,20.2671009771987"
+                    Point3="31.8333333333333,24.2671009771987" />
+                  <mssgle:LineSegment
+                    End="31.8333333333333,26.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Appointments.Paths[Derived Column Output]"
+          TopLeft="234,375.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="25.5,28"
+              Start="0,0"
+              End="25.5,20.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10"
+                    Point2="0,14"
+                    Point3="4,14" />
+                  <mssgle:LineSegment
+                    End="21.5,14" />
+                  <mssgle:CubicBezierSegment
+                    Point1="21.5,14"
+                    Point2="25.5,14"
+                    Point3="25.5,18" />
+                  <mssgle:LineSegment
+                    End="25.5,20.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Appointments.Paths[check_If_changed]"
+          TopLeft="492.5,209.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="64.5,39"
+              Start="0,0"
+              End="64.5,31.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.5"
+                    Point2="0,19.5"
+                    Point3="4,19.5" />
+                  <mssgle:LineSegment
+                    End="60.5,19.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="60.5,19.5"
+                    Point2="64.5,19.5"
+                    Point3="64.5,23.5" />
+                  <mssgle:LineSegment
+                    End="64.5,31.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="12.3744921875,24.5,39.751015625,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Appointments.Paths[Union All Output 1]"
+          TopLeft="219.833333333333,280.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="14.1666666666667,53"
+              Start="0,0"
+              End="14.1666666666667,45.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.6083467094703" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.6083467094703"
+                    Point2="0,21.6083467094703"
+                    Point3="4,21.6083467094703" />
+                  <mssgle:LineSegment
+                    End="10.1666666666667,21.6083467094703" />
+                  <mssgle:CubicBezierSegment
+                    Point1="10.1666666666667,21.6083467094703"
+                    Point2="14.1666666666667,21.6083467094703"
+                    Point3="14.1666666666667,25.6083467094703" />
+                  <mssgle:LineSegment
+                    End="14.1666666666667,45.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Appointments.Paths[OLE DB Source Output]"
+          TopLeft="352,63.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,23"
+              Start="0,0"
+              End="0,15.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Appointments.Paths[OLE DB Command Output]"
+          TopLeft="510.166666666667,324.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-252,-44"
+              Start="0,0"
+              End="-252,-36.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-17.826839263644" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-17.826839263644"
+                    Point2="0,-21.826839263644"
+                    Point3="-4,-21.826839263644" />
+                  <mssgle:LineSegment
+                    End="-248,-21.826839263644" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-248,-21.826839263644"
+                    Point2="-252,-21.826839263644"
+                    Point3="-252,-25.826839263644" />
+                  <mssgle:LineSegment
+                    End="-252,-36.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Appointments.Paths[Lookup No Match Output]"
+          TopLeft="315.166666666667,128.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-76.1666666666666,110"
+              Start="0,0"
+              End="-76.1666666666666,102.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,40.4967074317968" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,40.4967074317968"
+                    Point2="0,44.4967074317968"
+                    Point3="-4,44.4967074317968" />
+                  <mssgle:LineSegment
+                    End="-72.1666666666666,44.4967074317968" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-72.1666666666666,44.4967074317968"
+                    Point2="-76.1666666666666,44.4967074317968"
+                    Point3="-76.1666666666666,48.4967074317968" />
+                  <mssgle:LineSegment
+                    End="-76.1666666666666,102.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-93.8897200520833,49.4967074317968,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Dim Appointments\Load From STG_Appointments">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Dim Appointments\Load to Dim Appointments">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Dim Appointments\Check for Existing Records">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[DWH].[D_Appointments]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load STG_Appointment">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="211,42"
+          Id="Package\Load STG_Appointment\Loaf to STG_Appointments"
+          TopLeft="263.5,388.5" />
+        <NodeLayout
+          Size="211,42"
+          Id="Package\Load STG_Appointment\Check for Existing Records"
+          TopLeft="248.5,111.5" />
+        <NodeLayout
+          Size="240,42"
+          Id="Package\Load STG_Appointment\Load From Appointments Source"
+          TopLeft="235.5,24.5" />
+        <NodeLayout
+          Size="214,42"
+          Id="Package\Load STG_Appointment\Get Patient ID From Source"
+          TopLeft="255.5,208.5" />
+        <NodeLayout
+          Size="347,42"
+          Id="Package\Load STG_Appointment\Calculating Create Time Stamp and Update is_last to 1"
+          TopLeft="197.5,302.5" />
+        <EdgeLayout
+          Id="Package\Load STG_Appointment.Paths[OLE DB Source Output]"
+          TopLeft="354.75,66.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,45"
+              Start="0,0"
+              End="0,37.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,37.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load STG_Appointment.Paths[Lookup Match Output1]"
+          TopLeft="362.5,250.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.5,52"
+              Start="0,0"
+              End="8.5,44.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22"
+                    Point2="0,26"
+                    Point3="4,26" />
+                  <mssgle:LineSegment
+                    End="4.5,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.5,26"
+                    Point2="8.5,26"
+                    Point3="8.5,30" />
+                  <mssgle:LineSegment
+                    End="8.5,44.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-43.94138671875,31,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load STG_Appointment.Paths[Lookup Match Output]"
+          TopLeft="354,153.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.5,55"
+              Start="0,0"
+              End="8.5,47.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23.5"
+                    Point2="0,27.5"
+                    Point3="4,27.5" />
+                  <mssgle:LineSegment
+                    End="4.5,27.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.5,27.5"
+                    Point2="8.5,27.5"
+                    Point3="8.5,31.5" />
+                  <mssgle:LineSegment
+                    End="8.5,47.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-43.94138671875,32.5,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load STG_Appointment.Paths[Derived Column Output]"
+          TopLeft="370,344.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,44"
+              Start="0,0"
+              End="0,36.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,36.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load STG_Appointment\Load From Appointments Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load STG_Appointment\Loaf to STG_Appointments">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load STG_Appointment\Get Patient ID From Source">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Appointments]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load STG_Appointment\Check for Existing Records">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Appointments]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

@@ -1,0 +1,2861 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="5/4/2025 1:44:48 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-BBK76R8"
+  DTS:CreatorName="DESKTOP-BBK76R8\ma902"
+  DTS:DTSID="{47B49199-8FE0-4138-8B21-85A8B83E76B3}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="136"
+  DTS:VersionGUID="{0AAD31D9-5D5C-4CD4-B287-983173CA9DBE}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{FF8E1A19-5B33-47F6-8437-4F760A10EA74}"
+      DTS:ObjectName="DESKTOP-BBK76R8.HMS_DWH">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-BBK76R8;Initial Catalog=HMS_DWH;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{FF8E1A19-5B33-47F6-8437-4F760A10EA74}DESKTOP-BBK76R8.HMS_DWH;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH 1]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{FDDC7A0C-BCE1-4457-A996-A8513F49BA24}"
+      DTS:ObjectName="DESKTOP-BBK76R8.HMS_DWH 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-BBK76R8;Initial Catalog=HMS_DWH;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{FDDC7A0C-BCE1-4457-A996-A8513F49BA24}DESKTOP-BBK76R8.HMS_DWH 1;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH 2]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{87D8A10E-6FB5-4C23-A3BF-9BC10C961A14}"
+      DTS:ObjectName="DESKTOP-BBK76R8.HMS_DWH 2">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-BBK76R8;Initial Catalog=HMS_DWH;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package-{87D8A10E-6FB5-4C23-A3BF-9BC10C961A14}DESKTOP-BBK76R8.HMS_DWH;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{80ECA68B-FD07-482E-96FA-AF3A929E37FF}"
+      DTS:ObjectName="DESKTOP-BBK76R8.HospitalManagementSystem">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-BBK76R8;Initial Catalog=HospitalManagementSystem;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package1-{80ECA68B-FD07-482E-96FA-AF3A929E37FF}DESKTOP-BBK76R8.HospitalManagementSystem;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem 1]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{365DE281-DAD0-419B-B0D7-6A3B4B50386B}"
+      DTS:ObjectName="DESKTOP-BBK76R8.HospitalManagementSystem 1">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-BBK76R8;Initial Catalog=HospitalManagementSystem;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package-{365DE281-DAD0-419B-B0D7-6A3B4B50386B}DESKTOP-BBK76R8.HospitalManagementSystem;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[تسنيم\MYSQLSERVER.HMS_DWH]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{1F5F4DC2-681E-4FD4-A158-049E92D9B1C0}"
+      DTS:ObjectName="تسنيم\MYSQLSERVER.HMS_DWH">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=تسنيم\MYSQLSERVER;Initial Catalog=HMS_DWH;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-Package-{1F5F4DC2-681E-4FD4-A158-049E92D9B1C0}تسنيم\MYSQLSERVER.HMS_DWH;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{29A285E8-954B-49A5-9E0D-7F346C13662A}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="last_extract_date">
+      <DTS:VariableValue
+        DTS:DataType="7">1/1/1950 2:37:00 AM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{9F9B50E2-7CC6-432D-8DF9-2735DA430036}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="&quot;select * from Billing where created_at &gt; '&quot; + (DT_WSTR,50)@[User::last_extract_date] + &quot;';&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="sql_select_statement">
+      <DTS:VariableValue
+        DTS:DataType="8">select * from Billing where created_at &gt; '1/1/1950 2:37:00 AM';</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Get last Extract Date"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{a7ae0218-4d51-4013-b850-beccd86af399}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get last Extract Date"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FDDC7A0C-BCE1-4457-A996-A8513F49BA24}"
+          SQLTask:BypassPrepare="False"
+          SQLTask:SqlStatementSource="select last_extract_date from STG.Conf_Table where table_name='Billing'"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::last_extract_date" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load Dim Billing"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{f72616f3-d606-4faa-8105-0ec396a2620a}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load Dim Billing"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Calculating Create Time Stamp and End Time Stamp and Update is_last to 1"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[update_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[update_timestamp]"
+                      name="update_timestamp"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[end_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[end_timestamp]"
+                      name="end_timestamp"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_DBTIMESTAMP)"9999-12-31 23:59:59"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_DBTIMESTAMP)"9999-12-31 23:59:59"</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[is_last]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[is_last]"
+                      name="is_last"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">1</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">1</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Billing\Check for Existing Records"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Check for Existing Records"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [DWH].[D_Billing]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [DWH].[D_Billing]) [refTable]
+where [refTable].[bill_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="bill_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="patient_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="appointment_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="total_amount" dataType="DT_NUMERIC" length="0" precision="10" scale="2" codePage="0"/&gt;&lt;referenceColumn name="insurance_provider" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="payment_date" dataType="DT_WSTR" length="10" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="is_last" dataType="DT_BOOL" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="create_timestamp" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="update_timestamp" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="payment_status" dataType="DT_WSTR" length="20" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[bill_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dim Billing\Check for Existing Records.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Dim Billing\Check for Existing Records.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Check for Existing Records.Inputs[Lookup Input].Columns[bill_id]"
+                      cachedDataType="i4"
+                      cachedName="bill_id"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[bill_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">bill_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load Dim Billing\Check for Existing Records.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_bill_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_bill_id]"
+                      name="dim_bill_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">bill_id</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_total_amount]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_total_amount]"
+                      name="dim_total_amount"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">total_amount</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load Dim Billing\Check for Existing Records.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load Dim Billing\Check for Existing Records.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Billing\Check for Record Change"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Check for Record Change"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load Dim Billing\Check for Record Change.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Check for Record Change.Inputs[Conditional Split Input].Columns[dim_bill_id]"
+                      cachedDataType="i4"
+                      cachedName="dim_bill_id"
+                      lineageId="Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_bill_id]" />
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Check for Record Change.Inputs[Conditional Split Input].Columns[total_amount]"
+                      cachedDataType="numeric"
+                      cachedName="total_amount"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[total_amount]" />
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Check for Record Change.Inputs[Conditional Split Input].Columns[dim_total_amount]"
+                      cachedDataType="numeric"
+                      cachedName="dim_total_amount"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      lineageId="Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_total_amount]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Billing\Check for Record Change.Outputs[Changed]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Changed"
+                  synchronousInputId="Package\Load Dim Billing\Check for Record Change.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">![ISNULL](#{Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_bill_id]}) &amp;&amp; #{Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_total_amount]} != #{Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[total_amount]}</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">!ISNULL(dim_bill_id) &amp;&amp; dim_total_amount != total_amount</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Billing\Check for Record Change.Outputs[Conditional Split Default Output]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Conditional Split Default Output"
+                  synchronousInputId="Package\Load Dim Billing\Check for Record Change.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Billing\Check for Record Change.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Load Dim Billing\Check for Record Change.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Check for Record Change.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Check for Record Change.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Check for Record Change.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Check for Record Change.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Billing\Load From STG_Billing"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Load From STG_Billing"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[STG].[Billing]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dim Billing\Load From STG_Billing.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[created_at]"
+                      name="created_at"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[create_timestamp]"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[create_timestamp]"
+                      name="create_timestamp"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[bill_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[bill_id]"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[bill_id]"
+                      name="bill_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[patient_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[patient_id]"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[patient_id]"
+                      name="patient_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[appointment_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[appointment_id]"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[appointment_id]"
+                      name="appointment_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[total_amount]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[total_amount]"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[total_amount]"
+                      name="total_amount"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[insurance_provider]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[insurance_provider]"
+                      length="100"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[insurance_provider]"
+                      name="insurance_provider"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[payment_date]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[payment_date]"
+                      length="10"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[payment_date]"
+                      name="payment_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[payment_status]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[payment_status]"
+                      length="20"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[payment_status]"
+                      name="payment_status"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp"
+                      name="created_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      name="create_timestamp" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[bill_id]"
+                      dataType="i4"
+                      name="bill_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[patient_id]"
+                      dataType="i4"
+                      name="patient_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[appointment_id]"
+                      dataType="i4"
+                      name="appointment_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[total_amount]"
+                      dataType="numeric"
+                      name="total_amount"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[insurance_provider]"
+                      dataType="wstr"
+                      length="100"
+                      name="insurance_provider" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[payment_date]"
+                      dataType="wstr"
+                      length="10"
+                      name="payment_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].ExternalColumns[payment_status]"
+                      dataType="wstr"
+                      length="20"
+                      name="payment_status" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[bill_id]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[bill_id]"
+                      name="bill_id" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[patient_id]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[patient_id]"
+                      name="patient_id" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[appointment_id]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[appointment_id]"
+                      name="appointment_id" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[total_amount]"
+                      dataType="numeric"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[total_amount]"
+                      name="total_amount"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[insurance_provider]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[insurance_provider]"
+                      name="insurance_provider" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[payment_date]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[payment_date]"
+                      name="payment_date" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      name="created_at" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[create_timestamp]"
+                      name="create_timestamp" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[payment_status]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[payment_status]"
+                      name="payment_status" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Billing\Load to Dim Billing"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Load to Dim Billing"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[DWH].[D_Billing]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dim Billing\Load to Dim Billing.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].Columns[create_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="create_timestamp"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      lineageId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[create_timestamp]" />
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].Columns[end_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="end_timestamp"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[update_timestamp]"
+                      lineageId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[end_timestamp]" />
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].Columns[is_last]"
+                      cachedDataType="i4"
+                      cachedName="is_last"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[is_last]"
+                      lineageId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Outputs[Derived Column Output].Columns[is_last]" />
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].Columns[patient_id]"
+                      cachedDataType="i4"
+                      cachedName="patient_id"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[patient_id]"
+                      lineageId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[patient_id]" />
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].Columns[appointment_id]"
+                      cachedDataType="i4"
+                      cachedName="appointment_id"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[appointment_id]"
+                      lineageId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[appointment_id]" />
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].Columns[insurance_provider]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="insurance_provider"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[insurance_provider]"
+                      lineageId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[insurance_provider]" />
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].Columns[payment_date]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="payment_date"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[payment_date]"
+                      lineageId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[payment_date]" />
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].Columns[total_amount]"
+                      cachedDataType="numeric"
+                      cachedName="total_amount"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[total_amount]"
+                      lineageId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[total_amount]" />
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].Columns[bill_id]"
+                      cachedDataType="i4"
+                      cachedName="bill_id"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[bill_id]"
+                      lineageId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[bill_id]" />
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].Columns[payment_status]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="payment_status"
+                      externalMetadataColumnId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[payment_status]"
+                      lineageId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[payment_status]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      name="create_timestamp" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[update_timestamp]"
+                      dataType="dbTimeStamp"
+                      name="update_timestamp" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[is_last]"
+                      dataType="bool"
+                      name="is_last" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[bill_id]"
+                      dataType="i4"
+                      name="bill_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[patient_id]"
+                      dataType="i4"
+                      name="patient_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[appointment_id]"
+                      dataType="i4"
+                      name="appointment_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[total_amount]"
+                      dataType="numeric"
+                      name="total_amount"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[insurance_provider]"
+                      dataType="wstr"
+                      length="100"
+                      name="insurance_provider" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[payment_date]"
+                      dataType="wstr"
+                      length="10"
+                      name="payment_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input].ExternalColumns[payment_status]"
+                      dataType="wstr"
+                      length="20"
+                      name="payment_status" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Billing\Load to Dim Billing.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Load to Dim Billing.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Load to Dim Billing.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Load to Dim Billing.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Billing\Union All"
+              componentClassID="Microsoft.UnionAll"
+              contactInfo="Union All;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combines rows from multiple data flows without sorting. For example, add rows back to a data flow after correction of errors. If sorting is important, we recommend using the Merge transformation."
+              name="Union All"
+              version="1">
+              <inputs>
+                <input
+                  refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 1]"
+                  name="Union All Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 1].Columns[created_at]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="created_at"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[created_at]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[created_at]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 1].Columns[create_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="create_timestamp"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[create_timestamp]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[create_timestamp]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 1].Columns[bill_id]"
+                      cachedDataType="i4"
+                      cachedName="bill_id"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[bill_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[bill_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 1].Columns[patient_id]"
+                      cachedDataType="i4"
+                      cachedName="patient_id"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[patient_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[patient_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 1].Columns[appointment_id]"
+                      cachedDataType="i4"
+                      cachedName="appointment_id"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[appointment_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[appointment_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 1].Columns[insurance_provider]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="insurance_provider"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[insurance_provider]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[insurance_provider]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 1].Columns[payment_date]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="payment_date"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[payment_date]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[payment_date]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 1].Columns[total_amount]"
+                      cachedDataType="numeric"
+                      cachedName="total_amount"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[total_amount]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[total_amount]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 1].Columns[payment_status]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="payment_status"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[payment_status]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[payment_status]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 2]"
+                  hasSideEffects="true"
+                  name="Union All Input 2">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 2].Columns[created_at]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="created_at"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[created_at]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[created_at]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 2].Columns[create_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="create_timestamp"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[create_timestamp]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[create_timestamp]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 2].Columns[patient_id]"
+                      cachedDataType="i4"
+                      cachedName="patient_id"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[patient_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[patient_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 2].Columns[appointment_id]"
+                      cachedDataType="i4"
+                      cachedName="appointment_id"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[appointment_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[appointment_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 2].Columns[insurance_provider]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="insurance_provider"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[insurance_provider]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[insurance_provider]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 2].Columns[payment_date]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="payment_date"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[payment_date]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[payment_date]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 2].Columns[total_amount]"
+                      cachedDataType="numeric"
+                      cachedName="total_amount"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[total_amount]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[total_amount]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 2].Columns[bill_id]"
+                      cachedDataType="i4"
+                      cachedName="bill_id"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[bill_id]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[bill_id]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 2].Columns[payment_status]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="payment_status"
+                      lineageId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output].Columns[payment_status]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Output column lineage ID"
+                          name="OutputColumnLineageID">#{Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[payment_status]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Load Dim Billing\Union All.Inputs[Union All Input 3]"
+                  dangling="true"
+                  hasSideEffects="true"
+                  name="Union All Input 3">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1]"
+                  name="Union All Output 1">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[created_at]"
+                      name="created_at" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[create_timestamp]"
+                      name="create_timestamp" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[bill_id]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[bill_id]"
+                      name="bill_id" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[patient_id]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[patient_id]"
+                      name="patient_id" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[appointment_id]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[appointment_id]"
+                      name="appointment_id" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[total_amount]"
+                      dataType="numeric"
+                      lineageId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[total_amount]"
+                      name="total_amount"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[insurance_provider]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[insurance_provider]"
+                      name="insurance_provider" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[payment_date]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[payment_date]"
+                      name="payment_date" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[payment_status]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1].Columns[payment_status]"
+                      name="payment_status" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load Dim Billing\Update Destination With Changes"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+              description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+              name="Update Destination With Changes"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE DWH.D_Billing
+SET update_timestamp = GETDATE(),
+    is_last = 0
+WHERE bill_id = ?
+  AND is_last = 1
+</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load Dim Billing\Update Destination With Changes.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load Dim Billing\Update Destination With Changes.Inputs[OLE DB Command Input]"
+                  errorOrTruncationOperation="Command Execution"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Command Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load Dim Billing\Update Destination With Changes.Inputs[OLE DB Command Input].Columns[dim_bill_id]"
+                      cachedDataType="i4"
+                      cachedName="dim_bill_id"
+                      externalMetadataColumnId="Package\Load Dim Billing\Update Destination With Changes.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      lineageId="Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup Match Output].Columns[dim_bill_id]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load Dim Billing\Update Destination With Changes.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                      dataType="i4"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                          name="DBParamInfoFlags">17</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load Dim Billing\Update Destination With Changes.Outputs[OLE DB Command Output]"
+                  exclusionGroup="1"
+                  name="OLE DB Command Output"
+                  synchronousInputId="Package\Load Dim Billing\Update Destination With Changes.Inputs[OLE DB Command Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load Dim Billing\Update Destination With Changes.Outputs[OLE DB Command Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Command Error Output"
+                  synchronousInputId="Package\Load Dim Billing\Update Destination With Changes.Inputs[OLE DB Command Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Update Destination With Changes.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Update Destination With Changes.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load Dim Billing\Update Destination With Changes.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load Dim Billing\Update Destination With Changes.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load Dim Billing.Paths[Changed]"
+              endId="Package\Load Dim Billing\Update Destination With Changes.Inputs[OLE DB Command Input]"
+              name="Changed"
+              startId="Package\Load Dim Billing\Check for Record Change.Outputs[Changed]" />
+            <path
+              refId="Package\Load Dim Billing.Paths[Derived Column Output]"
+              endId="Package\Load Dim Billing\Load to Dim Billing.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load Dim Billing.Paths[Lookup Match Output]"
+              endId="Package\Load Dim Billing\Check for Record Change.Inputs[Conditional Split Input]"
+              name="Lookup Match Output"
+              startId="Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load Dim Billing.Paths[Lookup No Match Output]"
+              endId="Package\Load Dim Billing\Union All.Inputs[Union All Input 1]"
+              name="Lookup No Match Output"
+              startId="Package\Load Dim Billing\Check for Existing Records.Outputs[Lookup No Match Output]" />
+            <path
+              refId="Package\Load Dim Billing.Paths[OLE DB Command Output]"
+              endId="Package\Load Dim Billing\Union All.Inputs[Union All Input 2]"
+              name="OLE DB Command Output"
+              startId="Package\Load Dim Billing\Update Destination With Changes.Outputs[OLE DB Command Output]" />
+            <path
+              refId="Package\Load Dim Billing.Paths[OLE DB Source Output]"
+              endId="Package\Load Dim Billing\Check for Existing Records.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load Dim Billing\Load From STG_Billing.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Load Dim Billing.Paths[Union All Output 1]"
+              endId="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1.Inputs[Derived Column Input]"
+              name="Union All Output 1"
+              startId="Package\Load Dim Billing\Union All.Outputs[Union All Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load STG_Billing"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{c31c404c-1770-443a-a98a-a7cc0f975230}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load STG_Billing"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load STG_Billing\Calculating Create Time Stamp"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Calculating Create Time Stamp"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load STG_Billing\Calculating Create Time Stamp.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load STG_Billing\Calculating Create Time Stamp.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Load STG_Billing\Calculating Create Time Stamp.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Calculating Create Time Stamp.Outputs[Derived Column Output].Columns[o_create_timestamp]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Load STG_Billing\Calculating Create Time Stamp.Outputs[Derived Column Output].Columns[o_create_timestamp]"
+                      name="o_create_timestamp"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load STG_Billing\Calculating Create Time Stamp.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Load STG_Billing\Calculating Create Time Stamp.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Calculating Create Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Billing\Calculating Create Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Calculating Create Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Billing\Calculating Create Time Stamp.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load STG_Billing\Check for Existing Records"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Check for Existing Records"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[Billing]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[Billing]) [refTable]
+where [refTable].[bill_id] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="bill_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="patient_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="appointment_id" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="total_amount" dataType="DT_NUMERIC" length="0" precision="10" scale="2" codePage="0"/&gt;&lt;referenceColumn name="payment_status" dataType="DT_WSTR" length="20" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="payment_date" dataType="DT_WSTR" length="10" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="insurance_provider" dataType="DT_WSTR" length="100" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="created_at" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[bill_id]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load STG_Billing\Check for Existing Records.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem 1]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load STG_Billing\Check for Existing Records.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load STG_Billing\Check for Existing Records.Inputs[Lookup Input].Columns[bill_id]"
+                      cachedDataType="i4"
+                      cachedName="bill_id"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[bill_id]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">bill_id</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load STG_Billing\Check for Existing Records.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Load STG_Billing\Check for Existing Records.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Check for Existing Records.Outputs[Lookup Match Output].Columns[bill_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copy Column"
+                      lineageId="Package\Load STG_Billing\Check for Existing Records.Outputs[Lookup Match Output].Columns[bill_id]"
+                      name="bill_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">bill_id</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load STG_Billing\Check for Existing Records.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Load STG_Billing\Check for Existing Records.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load STG_Billing\Check for Existing Records.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Load STG_Billing\Check for Existing Records.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Billing\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Billing\Check for Existing Records.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load STG_Billing\Load From Billing Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Load From Billing Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from Billing where created_at &gt; '1/1/1950 2:37:00 AM';</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable">User::sql_select_statement</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load STG_Billing\Load From Billing Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HospitalManagementSystem]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[bill_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[bill_id]"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[bill_id]"
+                      name="bill_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[patient_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[patient_id]"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[patient_id]"
+                      name="patient_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[appointment_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[appointment_id]"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[appointment_id]"
+                      name="appointment_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[total_amount]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[total_amount]"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[total_amount]"
+                      name="total_amount"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[payment_status]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[payment_status]"
+                      length="20"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[payment_status]"
+                      name="payment_status"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[payment_date]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[payment_date]"
+                      length="10"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[payment_date]"
+                      name="payment_date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[insurance_provider]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[insurance_provider]"
+                      length="100"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[insurance_provider]"
+                      name="insurance_provider"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[created_at]"
+                      name="created_at"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[bill_id]"
+                      dataType="i4"
+                      name="bill_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[patient_id]"
+                      dataType="i4"
+                      name="patient_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[appointment_id]"
+                      dataType="i4"
+                      name="appointment_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[total_amount]"
+                      dataType="numeric"
+                      name="total_amount"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[payment_status]"
+                      dataType="wstr"
+                      length="20"
+                      name="payment_status" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[payment_date]"
+                      dataType="wstr"
+                      length="10"
+                      name="payment_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[insurance_provider]"
+                      dataType="wstr"
+                      length="100"
+                      name="insurance_provider" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp"
+                      name="created_at" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[bill_id]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[bill_id]"
+                      name="bill_id" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[patient_id]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[patient_id]"
+                      name="patient_id" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[appointment_id]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[appointment_id]"
+                      name="appointment_id" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[total_amount]"
+                      dataType="numeric"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[total_amount]"
+                      name="total_amount"
+                      precision="10"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[payment_status]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[payment_status]"
+                      name="payment_status" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[payment_date]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[payment_date]"
+                      name="payment_date" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[insurance_provider]"
+                      dataType="wstr"
+                      length="100"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[insurance_provider]"
+                      name="insurance_provider" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      name="created_at" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load STG_Billing\Loaf to STG_Billing"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Loaf to STG_Billing"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[STG].[Billing]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load STG_Billing\Loaf to STG_Billing.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH 2]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-BBK76R8.HMS_DWH 2]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="IgnoreFailure"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].Columns[created_at]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="created_at"
+                      externalMetadataColumnId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[created_at]"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[created_at]" />
+                    <inputColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].Columns[o_create_timestamp]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="o_create_timestamp"
+                      externalMetadataColumnId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      lineageId="Package\Load STG_Billing\Calculating Create Time Stamp.Outputs[Derived Column Output].Columns[o_create_timestamp]" />
+                    <inputColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].Columns[patient_id]"
+                      cachedDataType="i4"
+                      cachedName="patient_id"
+                      externalMetadataColumnId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[patient_id]"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[patient_id]" />
+                    <inputColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].Columns[appointment_id]"
+                      cachedDataType="i4"
+                      cachedName="appointment_id"
+                      externalMetadataColumnId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[appointment_id]"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[appointment_id]" />
+                    <inputColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].Columns[total_amount]"
+                      cachedDataType="numeric"
+                      cachedName="total_amount"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[total_amount]"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[total_amount]" />
+                    <inputColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].Columns[insurance_provider]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="insurance_provider"
+                      externalMetadataColumnId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[insurance_provider]"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[insurance_provider]" />
+                    <inputColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].Columns[payment_date]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="payment_date"
+                      externalMetadataColumnId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[payment_date]"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[payment_date]" />
+                    <inputColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].Columns[bill_id]"
+                      cachedDataType="i4"
+                      cachedName="bill_id"
+                      externalMetadataColumnId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[bill_id]"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[bill_id]" />
+                    <inputColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].Columns[payment_status]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="payment_status"
+                      externalMetadataColumnId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[payment_status]"
+                      lineageId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output].Columns[payment_status]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp"
+                      name="created_at" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[create_timestamp]"
+                      dataType="dbTimeStamp"
+                      name="create_timestamp" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[bill_id]"
+                      dataType="i4"
+                      name="bill_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[patient_id]"
+                      dataType="i4"
+                      name="patient_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[appointment_id]"
+                      dataType="i4"
+                      name="appointment_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[total_amount]"
+                      dataType="numeric"
+                      name="total_amount"
+                      precision="10"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[insurance_provider]"
+                      dataType="wstr"
+                      length="100"
+                      name="insurance_provider" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[payment_date]"
+                      dataType="wstr"
+                      length="10"
+                      name="payment_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input].ExternalColumns[payment_status]"
+                      dataType="wstr"
+                      length="20"
+                      name="payment_status" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load STG_Billing\Loaf to STG_Billing.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Billing\Loaf to STG_Billing.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load STG_Billing\Loaf to STG_Billing.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load STG_Billing\Loaf to STG_Billing.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load STG_Billing.Paths[Derived Column Output]"
+              endId="Package\Load STG_Billing\Loaf to STG_Billing.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Load STG_Billing\Calculating Create Time Stamp.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Load STG_Billing.Paths[Lookup Match Output]"
+              endId="Package\Load STG_Billing\Calculating Create Time Stamp.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\Load STG_Billing\Check for Existing Records.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Load STG_Billing.Paths[OLE DB Source Output]"
+              endId="Package\Load STG_Billing\Check for Existing Records.Inputs[Lookup Input]"
+              name="OLE DB Source Output"
+              startId="Package\Load STG_Billing\Load From Billing Source.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate STG Table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{bef81563-66ed-4e42-9987-489109f45268}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate STG Table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FF8E1A19-5B33-47F6-8437-4F760A10EA74}"
+          SQLTask:BypassPrepare="False"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE STG.Billing" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update Conf Table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{63fc5430-fe42-4dd0-a825-3293949962d2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update Conf Table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{FF8E1A19-5B33-47F6-8437-4F760A10EA74}"
+          SQLTask:SqlStatementSource="UPDATE STG.Conf_Table&#xA;SET          last_extract_date = ISNULL&#xA;                      ((SELECT MAX(created_at) AS Expr1&#xA;                        FROM      STG.Billing), last_extract_date)&#xA;WHERE  (table_name = 'Billing')" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{1ba3b0cc-1cac-4a07-9140-56028b6406f7}"
+      DTS:From="Package\Truncate STG Table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Get last Extract Date" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{b1fec98a-e46a-45b0-9254-de8d40974471}"
+      DTS:From="Package\Get last Extract Date"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Load STG_Billing" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{3BAA2FBD-241D-48B0-A011-6BE0A8272BAB}"
+      DTS:From="Package\Load STG_Billing"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Update Conf Table" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{AB47DE9E-7868-4CC4-BDEF-555451BD0808}"
+      DTS:From="Package\Update Conf Table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Load Dim Billing" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="180,42"
+          Id="Package\Get last Extract Date"
+          TopLeft="270.499999863406,96.8666661182378" />
+        <NodeLayout
+          Size="159,42"
+          Id="Package\Load Dim Billing"
+          TopLeft="282.16666643901,324.933331296312" />
+        <NodeLayout
+          Size="198,42"
+          Id="Package\Load STG_Billing"
+          TopLeft="271,168.266665593915" />
+        <NodeLayout
+          Size="178,42"
+          Id="Package\Truncate STG Table"
+          TopLeft="276.833333014615,20" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Update Conf Table"
+          TopLeft="276.499999863406,246.933331296312" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="363.16666643901,62">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.8666661182378"
+              Start="0,0"
+              End="0,27.3666661182378">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.3666661182378" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="360.499999863406,138.866666118238">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="9.500000136594,29.3999994756772"
+              Start="0,0"
+              End="9.500000136594,21.8999994756772">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.6999997378386" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.6999997378386"
+                    Point2="0,14.6999997378386"
+                    Point3="4,14.6999997378386" />
+                  <mssgle:LineSegment
+                    End="5.500000136594,14.6999997378386" />
+                  <mssgle:CubicBezierSegment
+                    Point1="5.500000136594,14.6999997378386"
+                    Point2="9.500000136594,14.6999997378386"
+                    Point3="9.500000136594,18.6999997378386" />
+                  <mssgle:LineSegment
+                    End="9.500000136594,21.8999994756772" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="370,210.266665593915">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-8.000000136594,36.666665702397"
+              Start="0,0"
+              End="-8.000000136594,29.166665702397">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.3333328511985" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.3333328511985"
+                    Point2="0,18.3333328511985"
+                    Point3="-4,18.3333328511985" />
+                  <mssgle:LineSegment
+                    End="-4.000000136594,18.3333328511985" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-4.000000136594,18.3333328511985"
+                    Point2="-8.000000136594,18.3333328511985"
+                    Point3="-8.000000136594,22.3333328511985" />
+                  <mssgle:LineSegment
+                    End="-8.000000136594,29.166665702397" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="361.833333151208,288.933331296312">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,36.0000000000001"
+              Start="0,0"
+              End="0,28.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load Dim Billing">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="123,42"
+          Id="Package\Load Dim Billing\Union All"
+          TopLeft="229,238" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Load Dim Billing\Load to Dim Billing"
+          TopLeft="230.999992966652,408.99999190867" />
+        <NodeLayout
+          Size="206,42"
+          Id="Package\Load Dim Billing\Check for Record Change"
+          TopLeft="418.999991476536,203.799997153878" />
+        <NodeLayout
+          Size="244,42"
+          Id="Package\Load Dim Billing\Update Destination With Changes"
+          TopLeft="403.999991223216,274.199996259809" />
+        <NodeLayout
+          Size="193,42"
+          Id="Package\Load Dim Billing\Load From STG_Billing"
+          TopLeft="234.999993816018,19.9999996870756" />
+        <NodeLayout
+          Size="453,42"
+          Id="Package\Load Dim Billing\Calculating Create Time Stamp and End Time Stamp and Update is_last to 1"
+          TopLeft="95.999993756414,339.799995604158" />
+        <NodeLayout
+          Size="211,42"
+          Id="Package\Load Dim Billing\Check for Existing Records"
+          TopLeft="230.999993532896,91.999998435378" />
+        <EdgeLayout
+          Id="Package\Load Dim Billing.Paths[Union All Output 1]"
+          TopLeft="290.5,280">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="31.999993756414,59.799995604158"
+              Start="0,0"
+              End="31.999993756414,52.299995604158">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.899997802079" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.899997802079"
+                    Point2="0,29.899997802079"
+                    Point3="4,29.899997802079" />
+                  <mssgle:LineSegment
+                    End="27.999993756414,29.899997802079" />
+                  <mssgle:CubicBezierSegment
+                    Point1="27.999993756414,29.899997802079"
+                    Point2="31.999993756414,29.899997802079"
+                    Point3="31.999993756414,33.899997802079" />
+                  <mssgle:LineSegment
+                    End="31.999993756414,52.299995604158" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Billing.Paths[OLE DB Source Output]"
+          TopLeft="333.999993674457,61.9999996870756">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,29.9999987483024"
+              Start="0,0"
+              End="0,22.4999987483024">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.4999987483024" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Billing.Paths[OLE DB Command Output]"
+          TopLeft="403.999991223216,295.199996259809">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-51.9999912232161,-36.199996259809"
+              Start="0,0"
+              End="-44.4999912232161,-36.199996259809">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-21.999995611608,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-21.999995611608,0"
+                    Point2="-25.999995611608,0"
+                    Point3="-25.999995611608,-4" />
+                  <mssgle:LineSegment
+                    End="-25.999995611608,-32.199996259809" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-25.999995611608,-32.199996259809"
+                    Point2="-25.999995611608,-36.199996259809"
+                    Point3="-29.999995611608,-36.199996259809" />
+                  <mssgle:LineSegment
+                    End="-44.4999912232161,-36.199996259809" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Billing.Paths[Lookup No Match Output]"
+          TopLeft="302.666660199563,133.999998435378">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-12.1666601995627,104.000001564622"
+              Start="0,0"
+              End="-12.1666601995627,96.500001564622">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,38.0696149320672" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,38.0696149320672"
+                    Point2="0,42.0696149320672"
+                    Point3="-4,42.0696149320672" />
+                  <mssgle:LineSegment
+                    End="-8.16666019956267,42.0696149320672" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-8.16666019956267,42.0696149320672"
+                    Point2="-12.1666601995627,42.0696149320672"
+                    Point3="-12.1666601995627,46.0696149320672" />
+                  <mssgle:LineSegment
+                    End="-12.1666601995627,96.500001564622" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-61.8897168185313,47.0696149320672,111.6127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Billing.Paths[Lookup Match Output]"
+          TopLeft="370.333326866229,133.999998435378">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="151.666664610307,69.7999987185"
+              Start="0,0"
+              End="151.666664610307,62.2999987185">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.235182924699" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.235182924699"
+                    Point2="0,28.235182924699"
+                    Point3="4,28.235182924699" />
+                  <mssgle:LineSegment
+                    End="147.666664610307,28.235182924699" />
+                  <mssgle:CubicBezierSegment
+                    Point1="147.666664610307,28.235182924699"
+                    Point2="151.666664610307,28.235182924699"
+                    Point3="151.666664610307,32.235182924699" />
+                  <mssgle:LineSegment
+                    End="151.666664610307,62.2999987185" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="27.6419455864033,33.235182924699,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Billing.Paths[Derived Column Output]"
+          TopLeft="319.499993361533,381.799995604158">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,27.199996304512"
+              Start="0,0"
+              End="0,19.699996304512">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.699996304512" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load Dim Billing.Paths[Changed]"
+          TopLeft="523.999991349876,245.799997153878">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,28.399999105931"
+              Start="0,0"
+              End="0,20.899999105931">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.899999105931" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-19.8755078125,4.6184565842155,39.751015625,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Dim Billing\Load to Dim Billing">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Dim Billing\Load From STG_Billing">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load Dim Billing\Check for Existing Records">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[DWH].[D_Billing]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Load STG_Billing">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="174,42"
+          Id="Package\Load STG_Billing\Loaf to STG_Billing"
+          TopLeft="313,280.166666942338" />
+        <NodeLayout
+          Size="211,42"
+          Id="Package\Load STG_Billing\Check for Existing Records"
+          TopLeft="289.999997586012,112" />
+        <NodeLayout
+          Size="232,42"
+          Id="Package\Load STG_Billing\Calculating Create Time Stamp"
+          TopLeft="287.333332970738,200.999997764826" />
+        <NodeLayout
+          Size="202,42"
+          Id="Package\Load STG_Billing\Load From Billing Source"
+          TopLeft="288,29" />
+        <EdgeLayout
+          Id="Package\Load STG_Billing.Paths[OLE DB Source Output]"
+          TopLeft="392.249998793006,71">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,41"
+              Start="0,0"
+              End="0,33.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load STG_Billing.Paths[Lookup Match Output]"
+          TopLeft="399.416665278375,154">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,46.999997764826"
+              Start="0,0"
+              End="0,39.499997764826">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.499997764826" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-48.19138671875,13.945311382413,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load STG_Billing.Paths[Derived Column Output]"
+          TopLeft="401.666666485369,242.999997764826">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.166669177512"
+              Start="0,0"
+              End="0,29.666669177512">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.666669177512" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load STG_Billing\Loaf to STG_Billing">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load STG_Billing\Check for Existing Records">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[Billing]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load STG_Billing\Load From Billing Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
